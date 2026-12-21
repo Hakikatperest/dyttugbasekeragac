@@ -7,10 +7,10 @@
 /* dyttugbasekeragac.com — ortak stil
    Renkler tabeladan ve ofisten: mercan daire, adaçayı duvar, krem zemin. */
 :root{
-  --krem:#FAF6F0; --kagit:#FFFDF9; --murekkep:#1E2A25; --soluk:#5C6A63;
-  --ada:#4F8F78; --ada-koyu:#2C5A4A; --ada-acik:#E4EFE9;
-  --mercan:#EE8A78; --mercan-koyu:#C9604D; --mercan-acik:#FBE6E0;
-  --cizgi:#E7DFD3; --wa:#1FA855; --w4-mavi:#4D90FF;
+  --krem:#FAF8FC; --kagit:#FFFFFF; --murekkep:#21122F; --soluk:#6A5E78;
+  --ada:#8B35C9; --ada-koyu:#4A1A78; --ada-acik:#F1E8FA;
+  --mercan:#C9A2EC; --mercan-koyu:#7B1FA2; --mercan-acik:#F5ECFC;
+  --cizgi:#E8E0F0; --wa:#1FA855; --w4-mavi:#4D90FF;
   --baslik:"Fraunces",Georgia,"Times New Roman",serif;
   --govde:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --r:22px;
@@ -38,11 +38,11 @@ p{margin:0 0 1em}
 
 /* ---------- tanıtım kartı ---------- */
 .kart{position:relative;background:var(--kagit);border:1px solid var(--cizgi);border-radius:32px;padding:14px 14px 22px;
-  box-shadow:0 40px 80px -48px rgba(44,90,74,.55),0 2px 0 #fff inset}
+  box-shadow:0 40px 80px -48px rgba(38,19,59,.6),0 2px 0 #fff inset}
 .kart-foto{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;background:var(--ada-acik)}
 .kart-foto img{width:100%;height:100%;object-fit:cover}
 .kart-rozet{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;
-  background:rgba(255,253,249,.92);backdrop-filter:blur(6px);font:600 13.5px/1 var(--govde);color:var(--ada-koyu)}
+  background:rgba(255,255,255,.93);backdrop-filter:blur(6px);font:600 13.5px/1 var(--govde);color:var(--ada-koyu)}
 .kart-rozet i{width:8px;height:8px;border-radius:50%;background:var(--wa);box-shadow:0 0 0 4px rgba(31,168,85,.2)}
 .kart-kim{padding:20px 10px 0;text-align:center}
 .kart-kim .ad{font:600 clamp(28px,6vw,34px)/1.1 var(--baslik);letter-spacing:-.02em;margin:0}
@@ -60,7 +60,6 @@ p{margin:0 0 1em}
 
 /* ---------- anasayfa: yalnız kart ---------- */
 .ana{min-height:100svh;display:flex;flex-direction:column;position:relative;overflow:hidden}
-.ana::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 80% 90%,var(--ada-acik),transparent 70%);z-index:0}
 .ana-orta{flex:1;display:grid;place-items:center;padding:36px 20px 28px;position:relative;z-index:2}
 .kart-sar{width:min(400px,100%)}
 @media (prefers-reduced-motion:no-preference){
@@ -69,7 +68,7 @@ p{margin:0 0 1em}
 /* ---------- Web4Medya imzası ---------- */
 .w4{position:relative;z-index:2;padding:18px 20px 22px;text-align:center}
 .w4::before{content:"";display:block;height:1px;margin:0 auto 16px;width:min(420px,80%);background:linear-gradient(90deg,transparent,var(--cizgi),transparent)}
-.w4-bag{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:#1E2A25;color:#fff;
+.w4-bag{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:var(--murekkep);color:#fff;
   font:500 13px/1 var(--govde);box-shadow:inset 0 1px 0 rgba(255,255,255,.14);transition:transform .2s}
 .w4-bag:has(.w4-ad:hover){transform:translateY(-2px)}
 .w4-etiket{opacity:.72}
@@ -78,7 +77,7 @@ p{margin:0 0 1em}
 .w4-d{color:var(--w4-mavi);text-shadow:0 0 10px rgba(77,144,255,.6)}
 
 /* ---------- iç sayfa ---------- */
-.ust{position:sticky;top:0;z-index:20;background:rgba(250,246,240,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--cizgi)}
+.ust{position:sticky;top:0;z-index:20;background:rgba(250,248,252,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--cizgi)}
 .ust .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;height:68px}
 .marka{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--murekkep);font:600 18px/1.1 var(--baslik)}
 .marka img{width:40px;height:40px;border-radius:50%}
@@ -137,12 +136,12 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
 
 /* ---------- iskelet yer tutucuları (içerik gelince kalkar) ---------- */
 .bekliyor{border:1.5px dashed var(--mercan);background:var(--mercan-acik);border-radius:12px;padding:12px 16px;margin:0 0 14px;
-  font:500 14.5px/1.55 var(--govde);color:#7A3526}
+  font:500 14.5px/1.55 var(--govde);color:#4A1A78}
 .bekliyor b{display:inline-block;font:700 11.5px/1 var(--govde);letter-spacing:.1em;text-transform:uppercase;background:var(--mercan-koyu);color:#fff;border-radius:6px;padding:5px 8px;margin-right:8px}
 .bekliyor.uyari{border-color:#B8860B;background:#FFF6DA;color:#6B4E00}
 .bekliyor.uyari b{background:#B8860B}
 .blm.koyu .bekliyor{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.5)}
-.iskelet-bant{background:#7A3526;color:#fff;font:600 14px/1.4 var(--govde);text-align:center;padding:9px 16px}
+.iskelet-bant{background:#3A1A5C;color:#fff;font:600 14px/1.4 var(--govde);text-align:center;padding:9px 16px}
 
 @media (max-width:860px){
   .hero-grid{grid-template-columns:1fr;gap:36px}
@@ -201,11 +200,11 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
   translate:calc(-50% + var(--px)*var(--d)) calc(-50% + var(--py)*var(--d))}
 .kure{border-radius:50%;background:radial-gradient(circle at 30% 26%,var(--a),var(--b) 48%,var(--c));
   box-shadow:inset calc(var(--s)*-.06) calc(var(--s)*-.08) calc(var(--s)*.16) rgba(0,0,0,.13),0 calc(var(--s)*.12) calc(var(--s)*.16) calc(var(--s)*-.07) var(--g)}
-.mercan{--a:#FFD9CF;--b:#EE8A78;--c:#C4573F;--g:rgba(196,87,63,.55)}
-.ada{--a:#CDEBDD;--b:#4F8F78;--c:#2A5647;--g:rgba(42,86,71,.5)}
+.mercan{--a:#E2C6F8;--b:#8B35C9;--c:#4A1A78;--g:rgba(74,26,120,.55)}
+.ada{--a:#FBF5FF;--b:#C7A1EA;--c:#8550B8;--g:rgba(20,8,34,.6)}
 .hardal{--a:#FBEBB0;--b:#DDB740;--c:#A27E14;--g:rgba(162,126,20,.5)}
 .halka{border-radius:50%;border:12px solid var(--mercan-acik);border-top-color:var(--mercan);border-right-color:var(--mercan)}
-.yaprak{filter:drop-shadow(0 10px 10px rgba(30,42,37,.18))}
+.yaprak{filter:drop-shadow(0 10px 10px rgba(33,18,47,.18))}
 /* dar ekran: şekiller kartın üst ve alt kenarından görünür */
 .ana-orta{padding-top:64px}
 .k1{--x:10%;--y:1%;--s:290px;--d:-10px}
@@ -218,7 +217,7 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
 .y6{--x:3%;--y:.6%;--s:62px;--d:30px;color:var(--ada-koyu);rotate:-34deg}
 /* kart katmanları */
 .kart{transform-style:preserve-3d}
-.kart-foto{translate:0 0 30px;box-shadow:0 22px 36px -24px rgba(30,42,37,.55)}
+.kart-foto{translate:0 0 30px;box-shadow:0 22px 36px -24px rgba(33,18,47,.55)}
 .kart-kim{translate:0 0 22px}
 .kart-bilgi,.kart-adres,.kart-yazi{translate:0 0 12px}
 .kart-dgm,.kart-sosyal{translate:0 0 34px}
@@ -237,7 +236,7 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
   .y1{--x:-11%;--y:44%;--s:72px;--d:-46px}
   .y2{--x:15%;--y:108%;--s:54px;--d:-30px}
   .y3{--x:80%;--y:-9%;--s:48px;--d:-36px}
-  .y4{display:block;--x:114%;--y:66%;--s:60px;--d:-54px;color:#8DBFA9;rotate:50deg}
+  .y4{display:block;--x:114%;--y:66%;--s:60px;--d:-54px;color:#EADCF8;rotate:50deg}
   .y5{display:block;--x:46%;--y:110%;--s:38px;--d:-22px;color:var(--mercan-koyu);rotate:14deg}
   .y6{--x:-.5%;--y:3%;--s:84px;--d:58px}
 }
@@ -269,10 +268,16 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
 /* ---------- WhatsApp düğmesi: beyaz zemin, Google renkli çerçeve ---------- */
 .dgm-wa{color:var(--murekkep);border:3px solid transparent;
   background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#4285F4 0 22%,#EA4335 30% 47%,#FBBC05 55% 72%,#34A853 80%) border-box;
-  box-shadow:0 12px 26px -14px rgba(30,42,37,.45)}
-.dgm-wa:hover{box-shadow:0 18px 32px -14px rgba(30,42,37,.5)}
+  box-shadow:0 12px 26px -14px rgba(33,18,47,.45)}
+.dgm-wa:hover{box-shadow:0 18px 32px -14px rgba(33,18,47,.5)}
 .dgm-wa .wa-ikon{color:#25D366}
 /* ---------- sosyal ikonlar: kendi marka renkleri ---------- */
 .kart-sosyal a{width:46px;height:46px;background:#fff;transition:transform .18s,border-color .18s,box-shadow .18s}
 .kart-sosyal a:hover{background:#fff;color:inherit;transform:translateY(-2px);border-color:var(--rk);box-shadow:0 10px 18px -12px var(--rk)}
 .s-ig{--rk:#D62976}.s-yt{--rk:#FF0000}.s-in{--rk:#0A66C2}.s-tel{--rk:#34A853}
+/* ---------- mor palet: anasayfa zemini beyazdan patlıcan moruna iner ---------- */
+.ana{background:linear-gradient(180deg,#FCFBFD 0%,#F3ECF9 16%,#CBB3DE 40%,#8B60AF 63%,#4F2B73 83%,#26133B 100%)}
+.y2{color:#DCC6F2}.y3{color:#E3BC45}.y5{color:#F0CF62}
+.halka{border-color:rgba(139,53,201,.22);border-top-color:var(--ada);border-right-color:var(--ada)}
+.ana .w4::before{background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent)}
+.ana .w4-bag{background:rgba(20,8,34,.55);border:1px solid rgba(255,255,255,.16)}
