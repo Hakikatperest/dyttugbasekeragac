@@ -60,14 +60,10 @@ p{margin:0 0 1em}
 
 /* ---------- anasayfa: yalnız kart ---------- */
 .ana{min-height:100svh;display:flex;flex-direction:column;position:relative;overflow:hidden}
-.ana::before{content:"";position:absolute;width:min(620px,120vw);aspect-ratio:1;border-radius:50%;background:var(--mercan);opacity:.9;
-  left:50%;top:50%;transform:translate(-78%,-62%);z-index:0}
 .ana::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 80% 90%,var(--ada-acik),transparent 70%);z-index:0}
 .ana-orta{flex:1;display:grid;place-items:center;padding:36px 20px 28px;position:relative;z-index:2}
-.ana .kart{width:min(400px,100%)}
+.kart-sar{width:min(400px,100%)}
 @media (prefers-reduced-motion:no-preference){
-  .ana .kart{animation:gir .7s cubic-bezier(.2,.7,.2,1) both}
-  @keyframes gir{from{opacity:0;transform:translateY(18px)}}
 }
 
 /* ---------- Web4Medya imzası ---------- */
@@ -157,7 +153,7 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
   .yazar{grid-template-columns:1fr;text-align:center;justify-items:center}
   .marka small{display:none}
 }
-@media (min-width:700px) and (max-width:899px) and (max-height:1020px){.ana .kart{width:356px}.ana .kart-foto{aspect-ratio:1/1}.ana-orta{padding-block:22px 14px}}
+@media (min-width:700px) and (max-width:899px) and (max-height:1020px){.kart-sar{width:356px}.ana .kart-foto{aspect-ratio:1/1}.ana-orta{padding-block:22px 14px}}
 /* ---------- adres, harita, yorumlar ---------- */
 .kart-adres{display:flex;gap:10px;align-items:flex-start;margin:16px 10px 0;font-size:14px;line-height:1.5;color:var(--soluk);text-decoration:none}
 .kart-adres svg{flex:none;margin-top:2px;color:var(--mercan-koyu)}
@@ -177,8 +173,8 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
 .kart-yazi p{margin:0 0 .8em}.kart-yazi p:last-child{margin-bottom:0}
 .kart-isaret{display:none}
 @media (min-width:900px){
-  .ana::before{width:540px;transform:translate(calc(-50% - 410px),calc(-50% - 150px))}
-  .ana .kart{width:min(920px,100%);display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:0 40px;padding:16px;align-items:stretch}
+  .kart-sar{width:min(920px,100%)}
+  .ana .kart{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:0 40px;padding:16px;align-items:stretch}
   .ana .kart-foto{aspect-ratio:auto;height:100%;min-height:470px}
   .kart-govde{position:relative;display:flex;flex-direction:column;justify-content:center;padding:22px 26px 22px 0}
   .kart-govde .kart-kim{text-align:left;padding:0 96px 0 0}
@@ -194,4 +190,94 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
   .kart-alt .kart-sosyal{margin:0}
   .kart-isaret{display:grid;place-items:center;position:absolute;top:18px;right:22px;width:74px;height:74px;border-radius:50%;background:var(--mercan);color:var(--murekkep)}
   .kart-isaret svg{width:96px;height:96px;flex:none;transform:translate(6px,-8px) rotate(-6deg)}
+}
+/* ================= 3B sahne (yalnız anasayfa) =================
+   Kural: hareket yalnız transform/opacity; içerik DOM'da hep görünür; reduced-motion'da hepsi durur. */
+.ana{--px:0;--py:0}
+.kart-sar{position:relative;z-index:1;perspective:1500px}
+.sahne{position:absolute;inset:0;pointer-events:none;perspective:900px}
+.sahne.arka{z-index:-1}.sahne.on{z-index:2}
+.sahne>*{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);
+  translate:calc(-50% + var(--px)*var(--d)) calc(-50% + var(--py)*var(--d))}
+.kure{border-radius:50%;background:radial-gradient(circle at 30% 26%,var(--a),var(--b) 48%,var(--c));
+  box-shadow:inset calc(var(--s)*-.06) calc(var(--s)*-.08) calc(var(--s)*.16) rgba(0,0,0,.13),0 calc(var(--s)*.12) calc(var(--s)*.16) calc(var(--s)*-.07) var(--g)}
+.mercan{--a:#FFD9CF;--b:#EE8A78;--c:#C4573F;--g:rgba(196,87,63,.55)}
+.ada{--a:#CDEBDD;--b:#4F8F78;--c:#2A5647;--g:rgba(42,86,71,.5)}
+.hardal{--a:#FBEBB0;--b:#DDB740;--c:#A27E14;--g:rgba(162,126,20,.5)}
+.halka{border-radius:50%;border:12px solid var(--mercan-acik);border-top-color:var(--mercan);border-right-color:var(--mercan)}
+.yaprak{filter:drop-shadow(0 10px 10px rgba(30,42,37,.18))}
+.isik{display:none}
+/* dar ekran: şekiller kartın üst ve alt kenarından görünür */
+.ana-orta{padding-top:64px}
+.k1{--x:10%;--y:1%;--s:290px;--d:-10px}
+.k2{--x:94%;--y:99%;--s:170px;--d:-16px}
+.k3{--x:96%;--y:1.5%;--s:44px;--d:26px}
+.k4,.k5,.halka,.y4,.y5{display:none}
+.y1{--x:72%;--y:-3.5%;--s:42px;--d:-22px;color:var(--ada);rotate:28deg}
+.y2{--x:26%;--y:102.5%;--s:40px;--d:-18px;color:var(--ada-koyu);rotate:-40deg}
+.y3{--x:46%;--y:-4.5%;--s:30px;--d:-14px;color:#DDB740;rotate:-18deg}
+.y6{--x:3%;--y:.6%;--s:62px;--d:30px;color:var(--ada-koyu);rotate:-34deg}
+/* kart katmanları */
+.kart{transform-style:preserve-3d}
+.kart-foto{translate:0 0 30px;box-shadow:0 22px 36px -24px rgba(30,42,37,.55)}
+.kart-kim{translate:0 0 22px}
+.kart-bilgi,.kart-adres,.kart-yazi{translate:0 0 12px}
+.kart-dgm,.kart-sosyal{translate:0 0 34px}
+.kart-rozet i{position:relative}
+.dgm-wa{position:relative;overflow:hidden}
+@media (min-width:900px){
+  .ana-orta{padding-top:36px}
+  .kart-govde{transform-style:preserve-3d}
+  .kart-alt{transform-style:preserve-3d}
+  .kart-isaret{translate:0 0 50px}
+  .k1{--x:5%;--y:22%;--s:540px;--d:-14px}
+  .k2{--x:101%;--y:95%;--s:230px;--d:-26px}
+  .k3{--x:100.5%;--y:33%;--s:56px;--d:24px}
+  .k4{display:block;--x:-7%;--y:93%;--s:46px;--d:-40px}
+  .k5{display:block;--x:110%;--y:36%;--s:26px;--d:-52px}
+  .halka{display:block;--x:110%;--y:4%;--s:128px;--d:-34px}
+  .y1{--x:-11%;--y:44%;--s:72px;--d:-46px}
+  .y2{--x:15%;--y:108%;--s:54px;--d:-30px}
+  .y3{--x:80%;--y:-9%;--s:48px;--d:-36px}
+  .y4{display:block;--x:114%;--y:66%;--s:60px;--d:-54px;color:#8DBFA9;rotate:50deg}
+  .y5{display:block;--x:46%;--y:110%;--s:38px;--d:-22px;color:var(--mercan-koyu);rotate:14deg}
+  .y6{--x:-.5%;--y:3%;--s:84px;--d:58px}
+}
+/* fareyle eğim: yalnız fareli cihazda, JS .canli ekleyince */
+.canli .kart{transform:rotateY(calc(var(--px)*7deg)) rotateX(calc(var(--py)*-6deg));will-change:transform;
+  box-shadow:calc(var(--px)*-34px) calc(44px + var(--py)*-22px) 80px -44px rgba(44,90,74,.6),0 2px 0 #fff inset}
+.canli .kart-foto img{scale:1.07;translate:calc(var(--px)*-9px) calc(var(--py)*-9px)}
+.canli .kart::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;translate:0 0 56px;scale:.962;
+  background:radial-gradient(380px circle at var(--gx,50%) var(--gy,-20%),rgba(255,255,255,.3),transparent 62%)}
+.canli .isik{display:block;position:absolute;z-index:0;left:50%;top:50%;width:560px;height:560px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(238,138,120,.2),transparent);translate:calc(-50% + var(--px)*42vw) calc(-50% + var(--py)*42vh)}
+@media (prefers-reduced-motion:no-preference){
+  .kart-sar{animation:gir 1s cubic-bezier(.2,.75,.2,1) both}
+  @keyframes gir{from{opacity:0;transform:perspective(1500px) translateY(44px) rotateX(14deg) rotateY(-24deg) scale(.9)}to{opacity:1;transform:perspective(1500px) translateY(0) rotateX(0) rotateY(0) scale(1)}}
+  .kart-foto{animation:belir .9s .2s cubic-bezier(.2,.7,.2,1) both}
+  .kart-kim,.kart-yazi,.kart-bilgi,.kart-adres,.kart-dgm,.kart-sosyal{animation:yuksel .7s cubic-bezier(.2,.7,.2,1) both}
+  .kart-kim{animation-delay:.4s}.kart-yazi{animation-delay:.48s}.kart-bilgi{animation-delay:.56s}.kart-adres{animation-delay:.64s}.kart-dgm{animation-delay:.72s}.kart-sosyal{animation-delay:.8s}
+  .kart-isaret{animation:pat .7s .7s cubic-bezier(.3,1.5,.5,1) both}
+  .kart-isaret svg{animation:dalsal 5s ease-in-out 1.4s infinite;transform-origin:85% 90%}
+  @keyframes belir{from{opacity:0;transform:scale(.93)}}
+  @keyframes yuksel{from{opacity:0;transform:translateY(18px)}}
+  @keyframes pat{from{opacity:0;transform:scale(.2) rotate(-40deg)}}
+  @keyframes dalsal{0%,100%{transform:translate(6px,-8px) rotate(-6deg)}50%{transform:translate(6px,-8px) rotate(3deg)}}
+  .kure{animation:suz 7s ease-in-out infinite}
+  .k2{animation-duration:9s;animation-delay:-3s}.k3{animation-duration:5.5s;animation-delay:-1s}.k4{animation-duration:6s;animation-delay:-2s}.k5{animation-duration:4.5s}
+  @keyframes suz{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+  .halka{animation:cember 11s linear infinite}
+  @keyframes cember{from{transform:rotateX(24deg) rotateY(0)}to{transform:rotateX(24deg) rotateY(360deg)}}
+  .yaprak{animation:takla 18s linear infinite}
+  .y2{animation-duration:23s;animation-delay:-6s}.y3{animation-duration:15s;animation-delay:-9s}.y4{animation-duration:26s;animation-delay:-4s}.y5{animation-duration:20s;animation-delay:-12s}
+  .y6{animation:yapraksal 6s ease-in-out infinite}
+  @keyframes takla{0%{transform:translateY(0) rotate3d(.9,.5,.2,0deg)}50%{transform:translateY(-22px) rotate3d(.9,.5,.2,180deg)}100%{transform:translateY(0) rotate3d(.9,.5,.2,360deg)}}
+  @keyframes yapraksal{0%,100%{transform:rotate3d(.3,1,0,-18deg) rotate(-5deg)}50%{transform:rotate3d(.3,1,0,26deg) rotate(6deg)}}
+  .ana:not(.canli) .kart{animation:salin 10s ease-in-out 1.2s infinite}
+  @keyframes salin{0%,100%{transform:rotateY(-2.6deg) rotateX(1.2deg)}50%{transform:rotateY(2.6deg) rotateX(-1.2deg)}}
+  .kart-rozet i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--wa);animation:nabiz 2.2s ease-out infinite}
+  @keyframes nabiz{from{opacity:.6;transform:scale(1)}to{opacity:0;transform:scale(3.4)}}
+  .dgm-wa::after{content:"";position:absolute;top:0;bottom:0;left:0;width:42%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);
+    transform:translateX(-140%) skewX(-18deg);animation:parla 4.6s ease-in-out 1.6s infinite;pointer-events:none}
+  @keyframes parla{0%{transform:translateX(-140%) skewX(-18deg)}38%,100%{transform:translateX(340%) skewX(-18deg)}}
 }
