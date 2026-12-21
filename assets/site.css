@@ -223,7 +223,6 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
 .kart-bilgi,.kart-adres,.kart-yazi{translate:0 0 12px}
 .kart-dgm,.kart-sosyal{translate:0 0 34px}
 .kart-rozet i{position:relative}
-.dgm-wa{position:relative;overflow:hidden}
 @media (min-width:900px){
   .ana-orta{padding-top:36px}
   .kart-govde{transform-style:preserve-3d}
@@ -264,11 +263,16 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
   .y6{animation:yapraksal 6s ease-in-out infinite}
   @keyframes takla{0%{transform:translateY(0) rotate3d(.9,.5,.2,0deg)}50%{transform:translateY(-22px) rotate3d(.9,.5,.2,180deg)}100%{transform:translateY(0) rotate3d(.9,.5,.2,360deg)}}
   @keyframes yapraksal{0%,100%{transform:rotate3d(.3,1,0,-18deg) rotate(-5deg)}50%{transform:rotate3d(.3,1,0,26deg) rotate(6deg)}}
-  .ana .kart{animation:salin 10s ease-in-out 1.2s infinite}
-  @keyframes salin{0%,100%{transform:rotateY(-2.6deg) rotateX(1.2deg)}50%{transform:rotateY(2.6deg) rotateX(-1.2deg)}}
   .kart-rozet i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--wa);animation:nabiz 2.2s ease-out infinite}
   @keyframes nabiz{from{opacity:.6;transform:scale(1)}to{opacity:0;transform:scale(3.4)}}
-  .dgm-wa::after{content:"";position:absolute;top:0;bottom:0;left:0;width:42%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);
-    transform:translateX(-140%) skewX(-18deg);animation:parla 4.6s ease-in-out 1.6s infinite;pointer-events:none}
-  @keyframes parla{0%{transform:translateX(-140%) skewX(-18deg)}38%,100%{transform:translateX(340%) skewX(-18deg)}}
 }
+/* ---------- WhatsApp düğmesi: beyaz zemin, Google renkli çerçeve ---------- */
+.dgm-wa{color:var(--murekkep);border:3px solid transparent;
+  background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#4285F4 0 22%,#EA4335 30% 47%,#FBBC05 55% 72%,#34A853 80%) border-box;
+  box-shadow:0 12px 26px -14px rgba(30,42,37,.45)}
+.dgm-wa:hover{box-shadow:0 18px 32px -14px rgba(30,42,37,.5)}
+.dgm-wa .wa-ikon{color:#25D366}
+/* ---------- sosyal ikonlar: kendi marka renkleri ---------- */
+.kart-sosyal a{width:46px;height:46px;background:#fff;transition:transform .18s,border-color .18s,box-shadow .18s}
+.kart-sosyal a:hover{background:#fff;color:inherit;transform:translateY(-2px);border-color:var(--rk);box-shadow:0 10px 18px -12px var(--rk)}
+.s-ig{--rk:#D62976}.s-yt{--rk:#FF0000}.s-in{--rk:#0A66C2}.s-tel{--rk:#34A853}
