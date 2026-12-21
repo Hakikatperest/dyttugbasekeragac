@@ -190,31 +190,9 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
   .kart-isaret{display:grid;place-items:center;position:absolute;top:18px;right:22px;width:74px;height:74px;border-radius:50%;background:var(--mercan);color:var(--murekkep)}
   .kart-isaret svg{width:96px;height:96px;flex:none;transform:translate(6px,-8px) rotate(-6deg)}
 }
-/* ================= 3B sahne (yalnız anasayfa) =================
+/* ================= kart derinliği ve giriş (yalnız anasayfa) =================
    Kural: hareket yalnız transform/opacity; içerik DOM'da hep görünür; reduced-motion'da hepsi durur. */
-.ana{--px:0;--py:0}
 .kart-sar{position:relative;z-index:1;perspective:1500px}
-.sahne{position:absolute;inset:0;pointer-events:none;perspective:900px}
-.sahne.arka{z-index:-1}.sahne.on{z-index:2}
-.sahne>*{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);
-  translate:calc(-50% + var(--px)*var(--d)) calc(-50% + var(--py)*var(--d))}
-.kure{border-radius:50%;background:radial-gradient(circle at 30% 26%,var(--a),var(--b) 48%,var(--c));
-  box-shadow:inset calc(var(--s)*-.06) calc(var(--s)*-.08) calc(var(--s)*.16) rgba(0,0,0,.13),0 calc(var(--s)*.12) calc(var(--s)*.16) calc(var(--s)*-.07) var(--g)}
-.mercan{--a:#E2C6F8;--b:#8B35C9;--c:#4A1A78;--g:rgba(74,26,120,.55)}
-.ada{--a:#FBF5FF;--b:#C7A1EA;--c:#8550B8;--g:rgba(20,8,34,.6)}
-.hardal{--a:#FBEBB0;--b:#DDB740;--c:#A27E14;--g:rgba(162,126,20,.5)}
-.halka{border-radius:50%;border:12px solid var(--mercan-acik);border-top-color:var(--mercan);border-right-color:var(--mercan)}
-.yaprak{filter:drop-shadow(0 10px 10px rgba(33,18,47,.18))}
-/* dar ekran: şekiller kartın üst ve alt kenarından görünür */
-.ana-orta{padding-top:64px}
-.k1{--x:10%;--y:1%;--s:290px;--d:-10px}
-.k2{--x:94%;--y:99%;--s:170px;--d:-16px}
-.k3{--x:96%;--y:1.5%;--s:44px;--d:26px}
-.k4,.k5,.halka,.y4,.y5{display:none}
-.y1{--x:72%;--y:-3.5%;--s:42px;--d:-22px;color:var(--ada);rotate:28deg}
-.y2{--x:26%;--y:102.5%;--s:40px;--d:-18px;color:var(--ada-koyu);rotate:-40deg}
-.y3{--x:46%;--y:-4.5%;--s:30px;--d:-14px;color:#DDB740;rotate:-18deg}
-.y6{--x:3%;--y:.6%;--s:62px;--d:30px;color:var(--ada-koyu);rotate:-34deg}
 /* kart katmanları */
 .kart{transform-style:preserve-3d}
 .kart-foto{translate:0 0 30px;box-shadow:0 22px 36px -24px rgba(33,18,47,.55)}
@@ -223,22 +201,9 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
 .kart-dgm,.kart-sosyal{translate:0 0 34px}
 .kart-rozet i{position:relative}
 @media (min-width:900px){
-  .ana-orta{padding-top:36px}
   .kart-govde{transform-style:preserve-3d}
   .kart-alt{transform-style:preserve-3d}
   .kart-isaret{translate:0 0 50px}
-  .k1{--x:5%;--y:22%;--s:540px;--d:-14px}
-  .k2{--x:101%;--y:95%;--s:230px;--d:-26px}
-  .k3{--x:100.5%;--y:33%;--s:56px;--d:24px}
-  .k4{display:block;--x:-7%;--y:93%;--s:46px;--d:-40px}
-  .k5{display:block;--x:110%;--y:36%;--s:26px;--d:-52px}
-  .halka{display:block;--x:110%;--y:4%;--s:128px;--d:-34px}
-  .y1{--x:-11%;--y:44%;--s:72px;--d:-46px}
-  .y2{--x:15%;--y:108%;--s:54px;--d:-30px}
-  .y3{--x:80%;--y:-9%;--s:48px;--d:-36px}
-  .y4{display:block;--x:114%;--y:66%;--s:60px;--d:-54px;color:#EADCF8;rotate:50deg}
-  .y5{display:block;--x:46%;--y:110%;--s:38px;--d:-22px;color:var(--mercan-koyu);rotate:14deg}
-  .y6{--x:-.5%;--y:3%;--s:84px;--d:58px}
 }
 @media (prefers-reduced-motion:no-preference){
   .kart-sar{animation:gir 1s cubic-bezier(.2,.75,.2,1) both}
@@ -252,16 +217,6 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
   @keyframes yuksel{from{opacity:0;transform:translateY(18px)}}
   @keyframes pat{from{opacity:0;transform:scale(.2) rotate(-40deg)}}
   @keyframes dalsal{0%,100%{transform:translate(6px,-8px) rotate(-6deg)}50%{transform:translate(6px,-8px) rotate(3deg)}}
-  .kure{animation:suz 7s ease-in-out infinite}
-  .k2{animation-duration:9s;animation-delay:-3s}.k3{animation-duration:5.5s;animation-delay:-1s}.k4{animation-duration:6s;animation-delay:-2s}.k5{animation-duration:4.5s}
-  @keyframes suz{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
-  .halka{animation:cember 11s linear infinite}
-  @keyframes cember{from{transform:rotateX(24deg) rotateY(0)}to{transform:rotateX(24deg) rotateY(360deg)}}
-  .yaprak{animation:takla 18s linear infinite}
-  .y2{animation-duration:23s;animation-delay:-6s}.y3{animation-duration:15s;animation-delay:-9s}.y4{animation-duration:26s;animation-delay:-4s}.y5{animation-duration:20s;animation-delay:-12s}
-  .y6{animation:yapraksal 6s ease-in-out infinite}
-  @keyframes takla{0%{transform:translateY(0) rotate3d(.9,.5,.2,0deg)}50%{transform:translateY(-22px) rotate3d(.9,.5,.2,180deg)}100%{transform:translateY(0) rotate3d(.9,.5,.2,360deg)}}
-  @keyframes yapraksal{0%,100%{transform:rotate3d(.3,1,0,-18deg) rotate(-5deg)}50%{transform:rotate3d(.3,1,0,26deg) rotate(6deg)}}
   .kart-rozet i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--wa);animation:nabiz 2.2s ease-out infinite}
   @keyframes nabiz{from{opacity:.6;transform:scale(1)}to{opacity:0;transform:scale(3.4)}}
 }
@@ -277,7 +232,5 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
 .s-ig{--rk:#D62976}.s-yt{--rk:#FF0000}.s-in{--rk:#0A66C2}.s-tel{--rk:#34A853}
 /* ---------- mor palet: anasayfa zemini beyazdan patlıcan moruna iner ---------- */
 .ana{background:linear-gradient(180deg,#FCFBFD 0%,#F3ECF9 16%,#CBB3DE 40%,#8B60AF 63%,#4F2B73 83%,#26133B 100%)}
-.y2{color:#DCC6F2}.y3{color:#E3BC45}.y5{color:#F0CF62}
-.halka{border-color:rgba(139,53,201,.22);border-top-color:var(--ada);border-right-color:var(--ada)}
 .ana .w4::before{background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent)}
 .ana .w4-bag{background:rgba(20,8,34,.55);border:1px solid rgba(255,255,255,.16)}
