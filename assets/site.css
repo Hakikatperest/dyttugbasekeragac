@@ -175,3 +175,7 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
 .yorum figcaption{margin-top:12px;font:600 14px/1.3 var(--govde);color:var(--ada-koyu)}
 .yorum-kaynak{margin-top:8px;font-size:15px}
 @media (max-width:860px){.yorumlar{columns:1}.harita{aspect-ratio:4/3}}
+/* dal, tabeladaki gibi mercan dairenin üstünde durur */
+.ana-dal{width:300px;transform:translate(calc(-100% - 222px),-66%) rotate(-10deg)}
+@media (prefers-reduced-motion:no-preference){@keyframes dal{from{opacity:0;transform:translate(calc(-100% - 222px),-62%) rotate(-16deg)}}}
+@media (max-width:900px){.ana-dal{display:none}}
