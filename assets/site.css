@@ -48,11 +48,15 @@ p{margin:0 0 1em}
 .kart-kim .ad{font:600 clamp(28px,6vw,34px)/1.1 var(--baslik);letter-spacing:-.02em;margin:0}
 .kart-kim .ad small{display:block;font:600 13px/1 var(--govde);letter-spacing:.14em;text-transform:uppercase;color:var(--mercan-koyu);margin-bottom:10px}
 .kart-kim .unvan{color:var(--soluk);font-size:15.5px;margin:10px 0 0}
-.kart-bilgi{display:grid;grid-template-columns:repeat(3,1fr);margin:20px 6px 0;border-top:1px solid var(--cizgi);border-bottom:1px solid var(--cizgi)}
-.kart-bilgi div{padding:14px 6px;text-align:center}
-.kart-bilgi div+div{border-left:1px solid var(--cizgi)}
-.kart-bilgi b{display:block;font:600 16px/1.2 var(--baslik)}
-.kart-bilgi span{display:block;font-size:12.5px;line-height:1.3;color:var(--soluk);margin-top:4px}
+.kart-bilgi{list-style:none;padding:0;margin:20px 6px 0;display:grid;gap:10px}
+.kb{display:flex;align-items:center;gap:12px;height:100%;padding:11px 14px;border:1px solid var(--cizgi);border-radius:16px;background:#fff;color:inherit;text-decoration:none;text-align:left}
+a.kb{transition:border-color .18s,transform .18s,box-shadow .18s}
+a.kb:hover{border-color:var(--ada);transform:translateY(-2px);box-shadow:0 12px 20px -16px var(--ada-koyu)}
+.kb-ikon{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--ada-acik);color:var(--mercan-koyu)}
+.kb-ikon.g{background:#fff;border:1px solid var(--cizgi)}
+.kb b{display:block;font:600 15.5px/1.25 var(--govde);white-space:nowrap}
+.kb small{display:block;font-size:13px;line-height:1.35;color:var(--soluk);margin-top:2px}
+.yildiz{color:#F5B400;font-size:13px;letter-spacing:1px;margin-left:2px}
 .kart-dgm{display:grid;gap:10px;margin:18px 6px 0}
 .kart-sosyal{display:flex;justify-content:center;gap:10px;margin-top:16px}
 .kart-sosyal a{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--cizgi);color:var(--ada-koyu);transition:background .18s,color .18s}
@@ -180,15 +184,13 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
   .kart-govde .kart-kim .ad{font-size:46px}
   .kart-govde .kart-kim .unvan{font-size:16.5px}
   .kart-govde .kart-yazi{margin:18px 0 0;font-size:16px;line-height:1.6;max-width:62ch}
-  .kart-govde .kart-bilgi{margin:24px 0 0}
-  .kart-govde .kart-bilgi div{text-align:left;padding:14px 14px 14px 0}
-  .kart-govde .kart-bilgi div+div{padding-left:16px}
+  .kart-govde .kart-bilgi{margin:22px 0 0;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .kart-govde .kb{flex-direction:column;align-items:flex-start;gap:10px;padding:14px}
   .kart-govde .kart-adres{margin:22px 0 0;font-size:14.5px}
   .kart-alt{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:22px}
   .kart-alt .kart-dgm{display:flex;gap:10px;margin:0}
   .kart-alt .kart-sosyal{margin:0}
-  .kart-isaret{display:grid;place-items:center;position:absolute;top:18px;right:22px;width:74px;height:74px;border-radius:50%;background:var(--mercan);color:var(--murekkep)}
-  .kart-isaret svg{width:96px;height:96px;flex:none;transform:translate(6px,-8px) rotate(-6deg)}
+  .kart-isaret{display:block;position:absolute;top:20px;right:26px;width:64px;height:64px}
 }
 /* ================= kart derinliği ve giriş (yalnız anasayfa) =================
    Kural: hareket yalnız transform/opacity; içerik DOM'da hep görünür; reduced-motion'da hepsi durur. */
@@ -212,11 +214,9 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
   .kart-kim,.kart-yazi,.kart-bilgi,.kart-adres,.kart-dgm,.kart-sosyal{animation:yuksel .7s cubic-bezier(.2,.7,.2,1) both}
   .kart-kim{animation-delay:.4s}.kart-yazi{animation-delay:.48s}.kart-dgm{animation-delay:.56s}.kart-sosyal{animation-delay:.64s}.kart-bilgi{animation-delay:.72s}.kart-adres{animation-delay:.8s}
   .kart-isaret{animation:pat .7s .7s cubic-bezier(.3,1.5,.5,1) both}
-  .kart-isaret svg{animation:dalsal 5s ease-in-out 1.4s infinite;transform-origin:85% 90%}
   @keyframes belir{from{opacity:0;transform:scale(.93)}}
   @keyframes yuksel{from{opacity:0;transform:translateY(18px)}}
   @keyframes pat{from{opacity:0;transform:scale(.2) rotate(-40deg)}}
-  @keyframes dalsal{0%,100%{transform:translate(6px,-8px) rotate(-6deg)}50%{transform:translate(6px,-8px) rotate(3deg)}}
   .kart-rozet i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--wa);animation:nabiz 2.2s ease-out infinite}
   @keyframes nabiz{from{opacity:.6;transform:scale(1)}to{opacity:0;transform:scale(3.4)}}
 }
