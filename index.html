@@ -25,7 +25,8 @@
 <link rel="preload" href="/assets/font/figtree-normal-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/font/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/font/fraunces-normal-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=4">
+<link rel="stylesheet" href="/assets/site.css?v=5">
+<script>/* yenilemede sayfa hep en üstten başlasın */if("scrollRestoration" in history)history.scrollRestoration="manual";</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","@id":"https://www.dyttugbasekeragac.com/#site","url":"https://www.dyttugbasekeragac.com/","name":"Dyt. Tuğba Şeker Ağaç","inLanguage":"tr-TR"},
@@ -41,7 +42,6 @@
 <body>
 <main class="ana">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="yp" viewBox="0 0 100 100"><path fill="currentColor" d="M50 3C80 22 94 54 50 97 6 54 20 22 50 3Z"/><path fill="#fff" fill-opacity=".24" d="M50 3C80 22 94 54 50 97Z"/><path d="M50 16V90" stroke="#000" stroke-opacity=".2" stroke-width="2.5" stroke-linecap="round"/></symbol></svg>
-  <span class="isik" aria-hidden="true"></span>
 
   <div class="ana-orta">
     <div class="kart-sar">
@@ -109,18 +109,5 @@
 
   <footer class="w4"><span class="w4-bag"><span class="w4-etiket">Web Tasarım:</span> <a class="w4-ad" href="https://www.web4medya.com/" target="_blank" rel="noopener">Web<span class="w4-d">4</span>Medya</a></span></footer>
 </main>
-<script>
-/* 3B his: fareyle kart eğimi + katman kayması. Yalnız süs; JS çalışmazsa içerik aynen görünür. */
-(function(){var a=document.querySelector('.ana'),k=a&&a.querySelector('.kart');
-if(!k||matchMedia('(prefers-reduced-motion:reduce)').matches||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
-var tx=0,ty=0,x=0,y=0,raf=0;
-function ciz(){x+=(tx-x)*.09;y+=(ty-y)*.09;a.style.setProperty('--px',x.toFixed(4));a.style.setProperty('--py',y.toFixed(4));
-raf=(Math.abs(tx-x)>.002||Math.abs(ty-y)>.002)?requestAnimationFrame(ciz):0}
-function git(nx,ny){tx=nx;ty=ny;if(!raf)raf=requestAnimationFrame(ciz)}
-addEventListener('pointermove',function(e){git(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1);
-var r=k.getBoundingClientRect();k.style.setProperty('--gx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');k.style.setProperty('--gy',((e.clientY-r.top)/r.height*100).toFixed(1)+'%')},{passive:true});
-document.documentElement.addEventListener('pointerleave',function(){git(0,0)});
-a.classList.add('canli')})();
-</script>
 </body>
 </html>
