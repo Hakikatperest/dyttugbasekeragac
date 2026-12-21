@@ -52,8 +52,7 @@ p{margin:0 0 1em}
 .kb{display:flex;align-items:center;gap:12px;height:100%;padding:11px 14px;border:1px solid var(--cizgi);border-radius:16px;background:#fff;color:inherit;text-decoration:none;text-align:left}
 a.kb{transition:border-color .18s,transform .18s,box-shadow .18s}
 a.kb:hover{border-color:var(--ada);transform:translateY(-2px);box-shadow:0 12px 20px -16px var(--ada-koyu)}
-.kb-ikon{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--ada-acik);color:var(--mercan-koyu)}
-.kb-ikon.g{background:#fff;border:1px solid var(--cizgi)}
+.kb-ikon{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#fff;border:1px solid var(--cizgi)}
 .kb b{display:block;font:600 15.5px/1.25 var(--govde);white-space:nowrap}
 .kb small{display:block;font-size:13px;line-height:1.35;color:var(--soluk);margin-top:2px}
 .yildiz{color:#F5B400;font-size:13px;letter-spacing:1px;margin-left:2px}
