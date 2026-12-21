@@ -184,7 +184,7 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
   .kart-govde .kart-bilgi{margin:24px 0 0}
   .kart-govde .kart-bilgi div{text-align:left;padding:14px 14px 14px 0}
   .kart-govde .kart-bilgi div+div{padding-left:16px}
-  .kart-govde .kart-adres{margin:18px 0 0;font-size:14.5px}
+  .kart-govde .kart-adres{margin:22px 0 0;font-size:14.5px}
   .kart-alt{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:22px}
   .kart-alt .kart-dgm{display:flex;gap:10px;margin:0}
   .kart-alt .kart-sosyal{margin:0}
@@ -246,7 +246,7 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
   @keyframes gir{from{opacity:0;transform:perspective(1500px) translateY(44px) rotateX(14deg) rotateY(-24deg) scale(.9)}to{opacity:1;transform:perspective(1500px) translateY(0) rotateX(0) rotateY(0) scale(1)}}
   .kart-foto{animation:belir .9s .2s cubic-bezier(.2,.7,.2,1) both}
   .kart-kim,.kart-yazi,.kart-bilgi,.kart-adres,.kart-dgm,.kart-sosyal{animation:yuksel .7s cubic-bezier(.2,.7,.2,1) both}
-  .kart-kim{animation-delay:.4s}.kart-yazi{animation-delay:.48s}.kart-bilgi{animation-delay:.56s}.kart-adres{animation-delay:.64s}.kart-dgm{animation-delay:.72s}.kart-sosyal{animation-delay:.8s}
+  .kart-kim{animation-delay:.4s}.kart-yazi{animation-delay:.48s}.kart-bilgi{animation-delay:.56s}.kart-dgm{animation-delay:.64s}.kart-sosyal{animation-delay:.72s}.kart-adres{animation-delay:.8s}
   .kart-isaret{animation:pat .7s .7s cubic-bezier(.3,1.5,.5,1) both}
   .kart-isaret svg{animation:dalsal 5s ease-in-out 1.4s infinite;transform-origin:85% 90%}
   @keyframes belir{from{opacity:0;transform:scale(.93)}}
