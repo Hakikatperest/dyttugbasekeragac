@@ -173,14 +173,14 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
 .kart-yazi p{margin:0 0 .8em}.kart-yazi p:last-child{margin-bottom:0}
 .kart-isaret{display:none}
 @media (min-width:900px){
-  .kart-sar{width:min(920px,100%)}
+  .kart-sar{width:min(1000px,100%)}
   .ana .kart{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:0 40px;padding:16px;align-items:stretch}
   .ana .kart-foto{aspect-ratio:auto;height:100%;min-height:470px}
   .kart-govde{position:relative;display:flex;flex-direction:column;justify-content:center;padding:22px 26px 22px 0}
   .kart-govde .kart-kim{text-align:left;padding:0 96px 0 0}
   .kart-govde .kart-kim .ad{font-size:46px}
   .kart-govde .kart-kim .unvan{font-size:16.5px}
-  .kart-govde .kart-yazi{margin:18px 0 0;font-size:16.5px;max-width:52ch}
+  .kart-govde .kart-yazi{margin:18px 0 0;font-size:16px;line-height:1.6;max-width:62ch}
   .kart-govde .kart-bilgi{margin:24px 0 0}
   .kart-govde .kart-bilgi div{text-align:left;padding:14px 14px 14px 0}
   .kart-govde .kart-bilgi div+div{padding-left:16px}
