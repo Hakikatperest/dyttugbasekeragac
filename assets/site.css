@@ -192,31 +192,66 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
   .kart-alt .kart-sosyal{margin:0}
   .kart-isaret{display:block;position:absolute;top:20px;right:26px;width:64px;height:64px}
 }
-/* ================= kart derinliği ve giriş (yalnız anasayfa) =================
-   Kural: hareket yalnız transform/opacity; içerik DOM'da hep görünür; reduced-motion'da hepsi durur. */
-.kart-sar{position:relative;z-index:1;perspective:1500px}
-/* kart katmanları */
-.kart{transform-style:preserve-3d}
-.kart-foto{translate:0 0 30px;box-shadow:0 22px 36px -24px rgba(33,18,47,.55)}
-.kart-kim{translate:0 0 22px}
-.kart-bilgi,.kart-adres,.kart-yazi{translate:0 0 12px}
-.kart-dgm,.kart-sosyal{translate:0 0 34px}
+/* ================= kart girişi (yalnız anasayfa) =================
+   Kart arka yüzüyle gelir, kartvizit gibi dönerek açılır; sonra ayrıntılar sırayla canlanır ve her şey durur.
+   İçerik DOM'da hep var; animasyon çalışmazsa kart doğrudan ön yüzüyle görünür. reduced-motion'da hepsi kapalı. */
+.kart-sar{position:relative;z-index:1;perspective:1600px}
+.kart-cevir{position:relative;transform-style:preserve-3d}
+.kart{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.kart-arka{position:absolute;inset:0;border-radius:32px;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  display:grid;place-items:start center;padding-top:150px;color:#fff;
+  background:linear-gradient(150deg,#7A2FBE 0%,#4A1A78 48%,#26133B 100%);box-shadow:0 40px 80px -48px rgba(38,19,59,.7)}
+.kart-arka::before{content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,.22);border-radius:22px}
+.kart-arka svg{width:128px;height:128px}
+.kart-foto{box-shadow:0 22px 36px -24px rgba(33,18,47,.55)}
 .kart-rozet i{position:relative}
-@media (min-width:900px){
-  .kart-govde{transform-style:preserve-3d}
-  .kart-alt{transform-style:preserve-3d}
-  .kart-isaret{translate:0 0 50px}
-}
+.dgm-wa{position:relative;overflow:hidden}
+.yildiz span{display:inline-block}
+@media (min-width:900px){.kart-arka{place-items:center;padding-top:0}.kart-arka svg{width:150px;height:150px}}
 @media (prefers-reduced-motion:no-preference){
-  .kart-sar{animation:gir 1s cubic-bezier(.2,.75,.2,1) both}
-  @keyframes gir{from{opacity:0;transform:perspective(1500px) translateY(44px) rotateX(14deg) rotateY(-24deg) scale(.9)}to{opacity:1;transform:perspective(1500px) translateY(0) rotateX(0) rotateY(0) scale(1)}}
-  .kart-foto{animation:belir .9s .2s cubic-bezier(.2,.7,.2,1) both}
-  .kart-kim,.kart-yazi,.kart-bilgi,.kart-adres,.kart-dgm,.kart-sosyal{animation:yuksel .7s cubic-bezier(.2,.7,.2,1) both}
-  .kart-kim{animation-delay:.4s}.kart-yazi{animation-delay:.48s}.kart-dgm{animation-delay:.56s}.kart-sosyal{animation-delay:.64s}.kart-bilgi{animation-delay:.72s}.kart-adres{animation-delay:.8s}
-  .kart-isaret{animation:pat .7s .7s cubic-bezier(.3,1.5,.5,1) both}
-  @keyframes belir{from{opacity:0;transform:scale(.93)}}
-  @keyframes yuksel{from{opacity:0;transform:translateY(18px)}}
-  @keyframes pat{from{opacity:0;transform:scale(.2) rotate(-40deg)}}
+  .kart-sar{animation:gor .45s ease-out both}
+  @keyframes gor{from{opacity:0}}
+  .kart-cevir{animation:cevir 1.7s cubic-bezier(.3,.1,.2,1) backwards}
+  @keyframes cevir{
+    0%{transform:translateY(90px) rotateY(180deg) rotateZ(-7deg) scale(.78)}
+    26%{transform:translateY(0) rotateY(180deg) rotateZ(-3deg) scale(.9)}
+    38%{transform:translateY(-6px) rotateY(172deg) rotateZ(-2deg) scale(.92)}
+    74%{transform:translateY(-10px) rotateY(-11deg) rotateZ(0deg) scale(1.045)}
+    88%{transform:translateY(0) rotateY(4deg) rotateZ(0deg) scale(.995)}
+    100%{transform:translateY(0) rotateY(0deg) rotateZ(0deg) scale(1)}}
+  /* iniş anında karttan dışa açılan tek halka */
+  .kart-sar::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:32px;border:2px solid rgba(255,255,255,.75);pointer-events:none;opacity:0;
+    animation:inis .9s 1.42s ease-out}
+  @keyframes inis{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(1.07,1.1)}}
+  /* fotoğraf yaklaşmış gelir, yerine oturur */
+  .kart-foto img{animation:otur 2.1s .55s cubic-bezier(.2,.7,.2,1) backwards}
+  @keyframes otur{from{transform:scale(1.16)}}
+  /* arka yüzdeki kalp bir kez atar */
+  .kart-arka svg{animation:at .5s .28s ease-out backwards}
+  @keyframes at{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+  /* ön yüz: düğmeler, kutular, adres sırayla */
+  .kart-dgm,.kart-sosyal a,.kart-bilgi li,.kart-adres{animation:yuksel .6s cubic-bezier(.2,.8,.2,1) backwards}
+  .kart-dgm{animation-delay:1.3s}
+  .kart-sosyal a:nth-child(1){animation-delay:1.4s}.kart-sosyal a:nth-child(2){animation-delay:1.46s}.kart-sosyal a:nth-child(3){animation-delay:1.52s}.kart-sosyal a:nth-child(4){animation-delay:1.58s}
+  .kart-bilgi li:nth-child(1){animation-delay:1.62s}.kart-bilgi li:nth-child(2){animation-delay:1.72s}.kart-bilgi li:nth-child(3){animation-delay:1.82s}
+  .kart-adres{animation-delay:1.95s}
+  @keyframes yuksel{from{opacity:0;transform:translateY(20px) scale(.96)}}
+  /* WhatsApp düğmesinden tek ışık geçişi */
+  .dgm-wa::after{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;pointer-events:none;opacity:0;
+    background:linear-gradient(100deg,transparent,rgba(139,53,201,.2),transparent);animation:parla 1s 2s ease-in-out}
+  @keyframes parla{from{opacity:1;transform:translateX(-120%) skewX(-18deg)}to{opacity:1;transform:translateX(380%) skewX(-18deg)}}
+  /* yıldızlar tek tek */
+  .yildiz span{animation:yildiz .45s cubic-bezier(.3,1.6,.5,1) backwards}
+  .yildiz span:nth-child(1){animation-delay:2.1s}.yildiz span:nth-child(2){animation-delay:2.2s}.yildiz span:nth-child(3){animation-delay:2.3s}.yildiz span:nth-child(4){animation-delay:2.4s}.yildiz span:nth-child(5){animation-delay:2.5s}
+  @keyframes yildiz{from{opacity:0;transform:scale(0) rotate(-70deg)}}
+  /* köşedeki kalp: çizgi çizilir, yaprak açar, kalp bir kez atar */
+  .kart-isaret .ciz{stroke-dasharray:1;animation:ciz 1s 1.45s ease-out backwards}
+  .kart-isaret .ciz2{animation-delay:1.95s;animation-duration:.8s}
+  @keyframes ciz{from{stroke-dashoffset:1}}
+  .kart-isaret .yp{transform-box:fill-box;transform-origin:0% 100%;animation:yaprak .5s 2.6s cubic-bezier(.3,1.6,.5,1) backwards}
+  @keyframes yaprak{from{opacity:0;transform:scale(0) rotate(-40deg)}}
+  .kart-isaret svg{animation:atis .7s 3s ease-in-out}
+  @keyframes atis{0%,100%{transform:scale(1)}30%{transform:scale(1.16)}55%{transform:scale(.97)}75%{transform:scale(1.08)}}
   .kart-rozet i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--wa);animation:nabiz 2.2s ease-out infinite}
   @keyframes nabiz{from{opacity:.6;transform:scale(1)}to{opacity:0;transform:scale(3.4)}}
 }
