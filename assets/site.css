@@ -192,8 +192,8 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
   .kart-isaret{display:block;position:absolute;top:20px;right:26px;width:64px;height:64px}
 }
 /* ================= kart girişi (yalnız anasayfa) =================
-   Profil balonu açılışı: önce yalnızca yüz, yuvarlak bir balon olarak ekranın ortasında belirir;
-   çevresindeki halka dolar, dolunca balon büyüyerek kartın tamamını açar ve kart yerine oturur.
+   Profil balonu açılışı: önce fotoğraf geniş kadrajla (baş + gövde), yuvarlak bir balon olarak ekranın
+   ortasında belirir; çevresindeki halka dolar, dolunca balon büyüyerek kartın tamamını açar ve kart yerine oturur.
    Ardından isim kelime kelime yükselir, satırlar sırayla gelir. Bitince her şey sabit.
    İçerik DOM'da hep var; animasyon çalışmazsa sayfa doğrudan son hâliyle görünür. */
 .kart-sar{position:relative;z-index:1}
@@ -206,11 +206,13 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
 .sz>span{display:inline-block}
 @property --yay{syntax:"<angle>";inherits:false;initial-value:0deg}
 @media (prefers-reduced-motion:no-preference){
-  /* balonun merkezi = yüzün kart içindeki yeri; --dx/--dy balonu açılıştan önce ekranın ortasına taşır */
-  .kart-sar{--cx:50%;--cy:calc(15px + .359*(min(400px,100vw - 40px) - 30px));--r:82px;--dx:0px;--dy:min(21svh,190px);
+  /* balon fotoğrafın neredeyse tüm genişliğini alır (--fw = fotoğraf genişliği): baştan bele kadar görünür.
+     --cx/--cy balonun kart içindeki merkezi; --dx/--dy balonu açılıştan önce ekranın ortasına taşır */
+  .kart-sar{--fw:calc(min(400px,100vw - 40px) - 30px);--cx:50%;--cy:calc(15px + .52*var(--fw));--r:calc(.47*var(--fw));
+    --dx:0px;--dy:max(0px,calc(46svh - 36px - var(--cy)));
     animation:balon 2.1s backwards}
   @keyframes balon{
-    0%{clip-path:circle(0px at var(--cx) var(--cy));transform:translate(var(--dx),var(--dy));animation-timing-function:cubic-bezier(.3,1.45,.5,1)}
+    0%{clip-path:circle(0px at var(--cx) var(--cy));transform:translate(var(--dx),var(--dy));animation-timing-function:cubic-bezier(.3,1.15,.5,1)}
     21%{clip-path:circle(var(--r) at var(--cx) var(--cy));transform:translate(var(--dx),var(--dy));animation-timing-function:linear}
     50%{clip-path:circle(var(--r) at var(--cx) var(--cy));transform:translate(var(--dx),var(--dy));animation-timing-function:cubic-bezier(.72,0,.18,1)}
     100%{clip-path:circle(140% at var(--cx) var(--cy));transform:translate(0,0)}
@@ -228,9 +230,6 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
     48%{opacity:1;--yay:360deg;transform:scale(1)}
     66%,100%{opacity:0;--yay:360deg;transform:scale(1.9)}
   }
-  /* fotoğraf yakından başlar, kart açılırken yerine oturur */
-  .kart-foto img{transform-origin:50% 29%;animation:otur 2.5s cubic-bezier(.16,1,.3,1) backwards}
-  @keyframes otur{0%,38%{transform:scale(1.1)}}
   .kart-rozet{animation:sil .6s 1.75s cubic-bezier(.16,1,.3,1) backwards}
   /* isim kelime kelime yükselir */
   .ad small{animation:sil .55s 1.38s cubic-bezier(.16,1,.3,1) backwards}
@@ -260,8 +259,20 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
   @keyframes nabiz{from{opacity:.6;transform:scale(1)}to{opacity:0;transform:scale(3.4)}}
 }
 /* tablet (kare fotoğraf) ve masaüstü (yatay kart) için balonun yeri */
-@media (prefers-reduced-motion:no-preference) and (min-width:700px) and (max-width:899px) and (max-height:1020px){.kart-sar{--cy:91px;--r:84px}}
-@media (prefers-reduced-motion:no-preference) and (min-width:900px){.kart-sar{--cx:207px;--cy:28%;--r:136px;--dx:calc(50% - 207px);--dy:min(9svh,70px)}}
+@media (prefers-reduced-motion:no-preference) and (min-width:700px) and (max-width:899px) and (max-height:1020px){
+  .kart-sar{--fw:326px;--cy:178px}
+  /* kare kutu fotoğrafın üstünü kırpıyor: balon sırasında fotoğraf üstten hizalı durur (saç kesilmez), açılırken ortalanır */
+  .ana .kart-foto img{animation:kaydir 2.1s backwards}
+  @keyframes kaydir{0%,50%{object-position:50% 0;animation-timing-function:cubic-bezier(.72,0,.18,1)}100%{object-position:50% 50%}}
+}
+@media (prefers-reduced-motion:no-preference) and (min-width:900px){
+  .kart-sar{--cx:207px;--cy:221px;--r:184px;--dx:calc(50% - 207px);--dy:max(0px,min(48svh - 257px,150px))}
+  /* yatay kartta fotoğraf kutusu dar ve uzun, fotoğraf yakın kırpılıyor: balon sırasında fotoğraf tam genişliğiyle
+     (380×475) üstte durur, balon açılırken kutuyu dolduracak kadar büyür. Büyüme balonun kenarından hızlı olmalı,
+     yoksa fotoğrafın altında boş zemin görünür. */
+  .ana .kart-foto img{animation:otur 2.1s backwards}
+  @keyframes otur{0%,50%{height:475px;animation-timing-function:cubic-bezier(.3,.6,.2,1)}70%,100%{height:100%}}
+}
 /* ---------- WhatsApp düğmesi: beyaz zemin, Google renkli çerçeve ---------- */
 .dgm-wa{color:var(--murekkep);border:3px solid transparent;
   background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#4285F4 0 22%,#EA4335 30% 47%,#FBBC05 55% 72%,#34A853 80%) border-box;
