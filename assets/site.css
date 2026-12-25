@@ -381,3 +381,8 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
 .ofis-foto figure{margin:0}
 .ofis-foto img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:rgba(255,255,255,.12)}
 @media (max-width:860px){.ofis-foto-liste{grid-template-columns:repeat(2,minmax(0,1fr))}.ofis-foto figure:first-child{grid-column:1/-1}}
+
+/* ---------- anasayfa: blog bağlantısı ---------- */
+.ana-bag{position:relative;z-index:2;text-align:center;padding:0 20px 6px}
+.ana-bag a{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font:600 15.5px/1 var(--govde);color:#fff;text-decoration:none;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.34);transition:background .18s}
+.ana-bag a:hover{background:rgba(255,255,255,.24)}

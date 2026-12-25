@@ -1,0 +1,121 @@
+/* dyttugbasekeragac.com — blog (tarifler ve yazılar). site.css'in üzerine yüklenir. */
+
+/* ---------- üst gezinme ---------- */
+.ust-nav{display:none;gap:26px;margin-left:auto;margin-right:10px}
+.ust-nav a{font:600 15px/1 var(--govde);color:var(--murekkep);text-decoration:none;padding:10px 0;border-bottom:2px solid transparent}
+.ust-nav a:hover,.ust-nav a[aria-current]{border-bottom-color:var(--ada)}
+.mob-nav{display:flex;gap:8px;padding:10px 20px;background:var(--kagit);border-bottom:1px solid var(--cizgi);overflow-x:auto;scrollbar-width:none}
+.mob-nav::-webkit-scrollbar{display:none}
+.mob-nav a{flex:none;font:600 14px/1 var(--govde);color:var(--ada-koyu);text-decoration:none;padding:10px 14px;border-radius:999px;background:var(--ada-acik)}
+@media (min-width:861px){.ust-nav{display:flex}.mob-nav{display:none}}
+
+.blog .ekmek ol{flex-wrap:wrap;row-gap:2px}
+.blog .ekmek a{color:inherit}
+.blog .alt{margin-top:0;border-top:1px solid var(--cizgi)}
+.blog .alt p{line-height:2}
+
+/* ---------- yazı ---------- */
+.yazi{padding-bottom:64px}
+.yazi-ust{max-width:780px;padding:22px 0 4px}
+.yazi-kat{margin:0}
+.yazi-kat a{display:inline-block;font:600 13.5px/1 var(--govde);color:var(--ada-koyu);background:var(--ada-acik);padding:8px 13px;border-radius:999px;text-decoration:none}
+.yazi-kat a:hover{background:var(--mercan-acik);box-shadow:inset 0 0 0 1.5px var(--mercan)}
+.yazi h1{font-size:clamp(31px,5.2vw,48px);margin-top:16px}
+.yazi-giris{font-size:19px;margin-top:18px}
+.yazi-giris p:last-child{margin-bottom:0}
+.yazi-kunye{display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--soluk);margin:20px 0 0}
+.yazi-kunye img{width:32px;height:32px;border-radius:50%}
+.yazi-kunye span{font-weight:600;color:var(--murekkep)}
+.yazi-kunye time::before{content:"·";margin-right:10px}
+
+.tarif,.bolum{margin-top:34px;padding-top:32px;border-top:1px solid var(--cizgi)}
+.tarif>h2,.bolum>h2{font-size:clamp(24px,3.4vw,31px);margin-bottom:22px}
+.tarif-iz{display:grid;gap:26px}
+.tarif-yan{width:min(224px,62vw);margin-inline:auto}
+@media (max-width:860px){.bolum .tarif-yan{order:2}}
+.tarif-govde{min-width:0}
+.tarif-govde>:first-child{margin-top:0}
+.tarif-govde>p:last-child{margin-bottom:0}
+@media (min-width:861px){
+  .tarif-iz{grid-template-columns:300px minmax(0,1fr);gap:48px;align-items:start}
+  .tarif-iz.videosuz{grid-template-columns:minmax(0,760px)}
+  .tarif-yan{width:auto;margin:0;position:sticky;top:92px}
+  .tarif-govde{max-width:680px}
+}
+
+/* video: kapak görseli kendi sunucumuzda, YouTube yalnızca tıklanınca yüklenir */
+.vid{position:relative;aspect-ratio:9/16;border-radius:var(--r);overflow:hidden;background:var(--ada-acik);box-shadow:0 20px 44px -26px rgba(74,26,120,.6)}
+.vid-oynat{display:block;width:100%;height:100%;margin:0;padding:0;border:0;background:none;cursor:pointer;position:relative}
+.vid img,.vid iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.vid-dgm{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 10px 24px -8px rgba(33,18,47,.65);transition:transform .18s}
+.vid-dgm::after{content:"";position:absolute;left:27px;top:21px;border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent var(--ada-koyu)}
+.vid-oynat:hover .vid-dgm{transform:scale(1.07)}
+.vid-oynat:focus-visible{outline-offset:-5px}
+.vid-alt{font-size:13.5px;text-align:center;margin:10px 0 0;color:var(--soluk)}
+.vid-alt a{color:inherit}
+
+.tarif-bilgi{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0}
+.tarif-bilgi li{background:var(--kagit);border:1px solid var(--cizgi);border-radius:14px;padding:9px 14px;font-size:15px;line-height:1.35}
+.tarif-bilgi b{display:block;font:600 12.5px/1.2 var(--govde);color:var(--soluk);margin-bottom:3px}
+.tarif-govde h2,.tarif-govde h3{font-size:22px;margin:28px 0 12px}
+.malzeme{list-style:none;margin:0;padding:0;background:var(--kagit);border:1px solid var(--cizgi);border-radius:18px}
+.malzeme li{padding:11px 18px;border-top:1px solid var(--cizgi)}
+.malzeme li:first-child{border-top:0}
+.malzeme-grup{font:600 15.5px/1.3 var(--govde);color:var(--ada-koyu);margin:20px 0 8px}
+.adimlar{list-style:none;counter-reset:adim;margin:0;padding:0;display:grid;gap:14px}
+.adimlar li{counter-increment:adim;position:relative;padding:3px 0 0 46px;min-height:34px}
+.adimlar li::before{content:counter(adim);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--ada-acik);color:var(--ada-koyu);font:600 15px/34px var(--govde);text-align:center}
+.madde{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.madde li{position:relative;padding-left:26px}
+.madde li::before{content:"";position:absolute;left:4px;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--ada)}
+.tarif-not,.tarif-uyari{margin-top:20px;border-radius:18px;padding:15px 18px;font-size:16px;line-height:1.6}
+.tarif-not{background:var(--ada-acik)}
+.tarif-uyari{background:#FFF7E4;border:1px solid #EBD6A8}
+.tarif-not b,.tarif-uyari b{display:block;font-size:14px;margin-bottom:3px}
+.tarif-not b{color:var(--ada-koyu)}
+.tarif-uyari b{color:#775100}
+.tarif-not p,.tarif-uyari p{margin:0}
+.tarif-not+.tarif-not{margin-top:10px}
+.tarif-kaynak{font-size:14.5px;color:var(--soluk);margin:16px 0 0}
+
+/* online diyetisyen bağlantı kutusu */
+.od-kutu{margin-top:46px;background:var(--ada-koyu);color:#fff;border-radius:var(--r);padding:26px 26px 28px;display:grid;gap:20px;justify-items:start}
+.od-kutu p{margin:0;font-size:17.5px;line-height:1.65}
+.od-kutu p a{color:#fff;font-weight:600;text-underline-offset:3px}
+@media (min-width:861px){.od-kutu{grid-template-columns:minmax(0,1fr) auto;gap:36px;align-items:center;padding:30px 34px}}
+
+.yazi .yazar{margin-top:26px}
+.yazar-ad{font:600 20px/1.2 var(--baslik);margin:0 0 6px}
+.yazi .yazar p:last-child{margin:0;font-size:16px}
+.yazi-uyari{font-size:14px;line-height:1.6;color:var(--soluk);margin:20px 0 0;max-width:780px}
+
+/* ---------- kartlar ---------- */
+.benzer{margin-top:50px;padding-top:36px;border-top:1px solid var(--cizgi)}
+.benzer>h2{font-size:clamp(23px,3.2vw,28px);margin-bottom:22px}
+.benzer-tum{margin:28px 0 0;font-weight:600}
+.bk-liste{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
+@media (min-width:700px){.bk-liste{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 22px}}
+@media (min-width:1000px){.bk-liste{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.bk[hidden]{display:none}
+.bk a{display:block;text-decoration:none;color:inherit}
+.bk img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;background:var(--ada-acik);transition:box-shadow .2s}
+.bk a:hover img{box-shadow:0 0 0 3px var(--mercan)}
+.bk-kat{display:block;font:600 12.5px/1.2 var(--govde);color:var(--mercan-koyu);margin:12px 0 5px}
+.bk h2,.bk h3{font:600 17px/1.25 var(--baslik);letter-spacing:-.01em;margin:0}
+.bk a:hover h2,.bk a:hover h3{color:var(--ada-koyu)}
+.bk p{font-size:14px;line-height:1.45;color:var(--soluk);margin:6px 0 0}
+@media (min-width:700px){.bk h2,.bk h3{font-size:19px}.bk p{font-size:14.5px}}
+
+/* ---------- blog dizini ---------- */
+.blog-ust{padding:24px 0 4px;max-width:780px}
+.blog-ust h1{font-size:clamp(33px,5.6vw,52px)}
+.blog-ust h1 em{color:var(--ada);font-style:italic}
+.blog-ust p{font-size:19px;margin:16px 0 0}
+.filtre{display:flex;gap:8px;overflow-x:auto;margin:24px -20px 0;padding:2px 20px 6px;scrollbar-width:none}
+.filtre::-webkit-scrollbar{display:none}
+.filtre button{flex:none;font:600 14.5px/1 var(--govde);padding:11px 16px;border-radius:999px;border:1.5px solid var(--cizgi);background:var(--kagit);color:var(--murekkep);cursor:pointer}
+.filtre button:hover{border-color:var(--ada)}
+.filtre button[aria-pressed="true"]{background:var(--ada-koyu);border-color:var(--ada-koyu);color:#fff}
+.blog-say{font-size:14px;color:var(--soluk);margin:14px 0 0}
+.blog-liste{padding:18px 0 68px}
+@media (min-width:861px){.filtre{flex-wrap:wrap;overflow:visible;margin-inline:0;padding-inline:0}}
