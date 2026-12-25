@@ -78,15 +78,18 @@ var konuSayfasi=!!d.querySelector('details.konu');
   d.addEventListener('keydown',function(e){if(e.key==='Escape'&&acik())kapat()});
   /* düğme sayfa açıldıktan sonra yerine gelir; sayfanın kendi WhatsApp düğmelerinin üstüne bineceği anda bekler,
      onlar kaydırılıp altından çıkınca görünür */
-  var dugmeler=d.querySelectorAll('.hero-cta .dgm'),gorunen=[],sira=0;
+  var dugmeler=d.querySelectorAll('.hero-cta .dgm,.kart-dgm .dgm'),gorunen=[],sira=0;
+  /* data-bekle: sayfanın açılış canlandırması bitene kadar (ms) düğme görünmez; hareket azaltmada beklenmez */
+  var ilk=az?0:(parseInt(adv.getAttribute('data-bekle'),10)||0),basla=Date.now();
   function biniyor(){if(!gorunen.length)return false;
     var cs=w.getComputedStyle(adv),sag=(parseFloat(cs.left)||0)+adv.offsetWidth+12,
         ust=w.innerHeight-(parseFloat(cs.bottom)||0)-adv.offsetHeight-22;
     return gorunen.some(function(x){var r=x.getBoundingClientRect();return r.left<sag&&r.bottom>ust&&r.top<w.innerHeight})}
-  function uygula(){sira=0;var sakla=!acik()&&biniyor();adv.classList.toggle('bekle',sakla);
+  function uygula(){sira=0;var sakla=!acik()&&(Date.now()-basla<ilk||biniyor());adv.classList.toggle('bekle',sakla);
     if(!sakla&&ertelendi){ertelendi=false;w.setTimeout(bildir,1500)}}
   function iste(){if(gorunen.length&&!sira)sira=w.requestAnimationFrame(uygula)}
   adv.classList.add('hazir','bekle');
+  if(ilk)w.setTimeout(uygula,ilk+30);
   if(dugmeler.length&&'IntersectionObserver' in w){
     var bak=new IntersectionObserver(function(kayit){kayit.forEach(function(k){var i=gorunen.indexOf(k.target);
       if(k.isIntersecting){if(i<0)gorunen.push(k.target)}else if(i>=0)gorunen.splice(i,1)});uygula()});

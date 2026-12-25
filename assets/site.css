@@ -622,3 +622,9 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
   /* anasayfa kartındaki işaret: küçük kalpler kırmızıdan mora doğru tek tek belirir */
   .kart-isaret .lk{transform-box:fill-box;transform-origin:50% 50%;animation:yildiz .5s cubic-bezier(.3,1.6,.5,1) backwards;animation-delay:calc(1.7s + var(--i)*40ms)}
 }
+
+/* ---------- 2026-12-25: sabit WhatsApp düğmesi anasayfada da var ---------- */
+/* betiksiz açılışta da kartın açılış canlandırması bitince gelsin */
+.ana ~ .wa-sabit:not(.hazir){animation-delay:2.7s}
+/* telefonda sayfa sonundaki imzanın üstüne binmesin */
+@media (max-width:680px){.ana:has(~ .wa-sabit) .w4{padding-bottom:104px}}
