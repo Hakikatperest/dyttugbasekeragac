@@ -242,6 +242,13 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
   box-shadow:0 12px 26px -14px rgba(33,18,47,.45)}
 .dgm-wa:hover{box-shadow:0 18px 32px -14px rgba(33,18,47,.5)}
 .dgm-wa .wa-ikon{color:#25D366}
+/* 2026-12-25: /online-diyetisyen/ girişindeki WhatsApp düğmesi (kullanıcı isteği): tek düğme, ortada, yeşil zemin.
+   Yalnız girişteki düğme; üst menü, iletişim bölümü ve anasayfa kartındaki düğmeler beyaz zeminli kalır. */
+.hero .hero-cta{justify-content:center}
+.hero .hero-cta .dgm-wa{min-width:min(300px,100%);border:0;color:#fff;font-weight:700;
+  background:linear-gradient(135deg,#1f9a4a 0%,#178a40 50%,#0f7435 100%);box-shadow:0 12px 26px -12px rgba(15,116,53,.65)}
+.hero .hero-cta .dgm-wa:hover{box-shadow:0 18px 32px -12px rgba(15,116,53,.7)}
+.hero .hero-cta .dgm-wa .wa-ikon{color:#fff}
 /* ---------- sosyal ikonlar: kendi marka renkleri ---------- */
 .kart-sosyal a{width:46px;height:46px;background:#fff;transition:transform .18s,border-color .18s,box-shadow .18s}
 .kart-sosyal a:hover{background:#fff;color:inherit;transform:translateY(-2px);border-color:var(--rk);box-shadow:0 10px 18px -12px var(--rk)}
