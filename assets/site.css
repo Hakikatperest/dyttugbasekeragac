@@ -413,3 +413,9 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
   .vaka-serit li.uzun{width:min(70vw,288px)}
   .vaka-serit img{width:100%;height:auto}
 }
+/* ---------- online diyetisyen sayfası: fotoğraflı karttaki üç bilgi ---------- */
+.hero .kart-bilgi{grid-template-columns:1.25fr 1fr 1fr;gap:0;margin:18px 4px 0;padding-top:16px;border-top:1px solid var(--cizgi);text-align:center}
+.hero .kart-bilgi>div{padding:0 6px}
+.hero .kart-bilgi>div+div{border-left:1px solid var(--cizgi)}
+.hero .kart-bilgi b{display:block;font:600 20px/1.1 var(--baslik);letter-spacing:-.01em;color:var(--ada-koyu);white-space:nowrap}
+.hero .kart-bilgi span{display:block;margin-top:6px;font:500 13px/1.3 var(--govde);color:var(--soluk)}
