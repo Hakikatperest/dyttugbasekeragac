@@ -386,3 +386,22 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
 .ana-bag{position:relative;z-index:2;text-align:center;padding:0 20px 6px}
 .ana-bag a{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font:600 15.5px/1 var(--govde);color:#fff;text-decoration:none;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.34);transition:background .18s}
 .ana-bag a:hover{background:rgba(255,255,255,.24)}
+/* ---------- danışan vakaları: yana kayan fotoğraf şeridi ---------- */
+.vaka-ust{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}
+.vaka-ust h2{margin:0}
+.vaka-ok{display:flex;gap:8px;flex:none}
+.vaka-ok[hidden]{display:none}
+.vaka-ok button{width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--ada-acik);color:var(--ada-koyu);display:grid;place-items:center;cursor:pointer;transition:background .18s,opacity .18s}
+.vaka-ok button:hover:not(:disabled){background:#E4D3F5}
+.vaka-ok button:disabled{opacity:.38;cursor:default}
+.vaka-not{margin:0 0 20px;color:var(--soluk)}
+.vaka-serit{container-type:inline-size;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--mercan) transparent;padding-bottom:12px}
+.vaka-serit ul{display:flex;gap:14px;width:max-content;margin:0;padding:0;list-style:none}
+.vaka-serit li{flex:none;width:278px;width:calc((100cqw - 28px)/3);scroll-snap-align:start}
+.vaka-serit img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;background:var(--ada-acik)}
+@media (max-width:860px){
+  .vaka-ok{display:none}
+  .vaka-serit{margin-inline:-20px;scroll-padding-inline:20px}
+  .vaka-serit ul{padding-inline:20px}
+  .vaka-serit li{width:min(78vw,320px)}
+}
