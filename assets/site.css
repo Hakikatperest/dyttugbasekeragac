@@ -120,6 +120,12 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
 .kutular{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .kutu{background:var(--kagit);border:1px solid var(--cizgi);border-radius:18px;padding:20px}
 .kutu h3{margin-top:0}
+.kutular.uclu{margin:18px 0 22px}
+.uclu .kutu h3{font-size:21px;margin-bottom:8px}
+.uclu .kutu p{font-size:16px;line-height:1.6;margin:0}
+.kutu.vurgu{border-color:var(--mercan);background:var(--mercan-acik)}
+.kaynak-not{font-size:15px;color:var(--soluk)}
+@media (min-width:861px){.kutular.uclu{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .sss details{background:var(--kagit);border:1px solid var(--cizgi);border-radius:16px;margin-bottom:10px}
 .sss summary{cursor:pointer;list-style:none;padding:16px 48px 16px 20px;font:600 17px/1.4 var(--govde);position:relative}
 .sss summary::-webkit-details-marker{display:none}
