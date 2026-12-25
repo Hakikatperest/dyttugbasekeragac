@@ -125,6 +125,13 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
 .kutu{background:var(--kagit);border:1px solid var(--cizgi);border-radius:18px;padding:20px}
 .kutu h3{margin-top:0}
 .kutular.uclu{margin:18px 0 22px}
+.sema{display:grid;gap:14px;margin:18px 0 22px}
+.sema-k{--sr:var(--ada);background:var(--kagit);border:1px solid var(--cizgi);border-left:5px solid var(--sr);border-radius:18px;padding:20px 22px}
+.sema-k.uygun{--sr:#1F8A4C}.sema-k.hekimle{--sr:#B8860B}.sema-k.degil{--sr:#C0392B}
+.sema-k h3{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:clamp(19px,2.6vw,22px)}
+.sema-i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--sr);color:#fff}
+.sema-k ul{margin:0;padding-left:20px}
+.sema-k li{padding:3px 0}
 .uclu .kutu h3{font-size:21px;margin-bottom:8px}
 .uclu .kutu p{font-size:16px;line-height:1.6;margin:0}
 .kutu.vurgu{border-color:var(--mercan);background:var(--mercan-acik)}
