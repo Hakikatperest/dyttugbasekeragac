@@ -4,6 +4,12 @@
 @font-face{font-family:'Fraunces';font-style:italic;font-weight:600;font-display:block;src:url(/assets/font/fraunces-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Fraunces';font-style:normal;font-weight:600;font-display:block;src:url(/assets/font/fraunces-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'Fraunces';font-style:normal;font-weight:600;font-display:block;src:url(/assets/font/fraunces-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* Türkçe metnin tamamını karşılayan küçük dosyalar (2026-12-25, kaynak: /root/dyttugba_src/yazi_tipi/alt_kume.py).
+   Üstteki altı dosya yalnız bu kümenin dışındaki nadir harfler için yedektir: aynı ailede SONRA yazılan kural önceliklidir,
+   tarayıcı eski dosyaları ancak küme dışı bir harf görürse indirir. Bu üç kuralı yukarı TAŞIMA. */
+@font-face{font-family:'Figtree';font-style:normal;font-weight:400 700;font-display:block;src:url(/assets/font/figtree-tr.woff2) format('woff2');unicode-range:U+0020-007E,U+00A0,U+00A7,U+00A9,U+00AB,U+00AE,U+00B0-00B3,U+00B7,U+00BB-00BE,U+00C2,U+00C7,U+00C9,U+00CE,U+00D6-00D7,U+00DB-00DC,U+00E2,U+00E7,U+00E9,U+00EE,U+00F6-00F7,U+00FB-00FC,U+011E-011F,U+0130-0131,U+015E-015F,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:600;font-display:block;src:url(/assets/font/fraunces-tr.woff2) format('woff2');unicode-range:U+0020-007E,U+00A0,U+00A7,U+00A9,U+00AB,U+00AE,U+00B0-00B3,U+00B7,U+00BB-00BE,U+00C2,U+00C7,U+00C9,U+00CE,U+00D6-00D7,U+00DB-00DC,U+00E2,U+00E7,U+00E9,U+00EE,U+00F6-00F7,U+00FB-00FC,U+011E-011F,U+0130-0131,U+015E-015F,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+20AC,U+20BA,U+2122,U+2212}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:600;font-display:block;src:url(/assets/font/fraunces-italic-tr.woff2) format('woff2');unicode-range:U+0020-0021,U+0026-0027,U+002C-002E,U+003A,U+003F,U+0041-005A,U+0061-007A,U+00A0,U+00B7,U+00C2,U+00C7,U+00C9,U+00CE,U+00D6,U+00DB-00DC,U+00E2,U+00E7,U+00E9,U+00EE,U+00F6,U+00FB-00FC,U+011E-011F,U+0130-0131,U+015E-015F,U+2013,U+2019,U+2026}
 /* dyttugbasekeragac.com — ortak stil
    Renkler tabeladan ve ofisten: mercan daire, adaçayı duvar, krem zemin. */
 :root{
@@ -230,7 +236,7 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
      --cx/--cy balonun kart içindeki merkezi; --dx/--dy balonu açılıştan önce ekranın ortasına taşır */
   .kart-sar{--fw:calc(min(400px,100vw - 40px) - 30px);--cx:50%;--cy:calc(15px + .52*var(--fw));--r:calc(.47*var(--fw));
     --dx:0px;--dy:max(0px,calc(46svh - 36px - var(--cy)));
-    animation:balon 2.1s backwards}
+    animation:balon .95s backwards}
   @keyframes balon{
     0%{clip-path:circle(0px at var(--cx) var(--cy));transform:translate(var(--dx),var(--dy));animation-timing-function:cubic-bezier(.3,1.15,.5,1)}
     21%{clip-path:circle(var(--r) at var(--cx) var(--cy));transform:translate(var(--dx),var(--dy));animation-timing-function:linear}
@@ -243,31 +249,31 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
     background:conic-gradient(from 0deg,#fff var(--yay),rgba(255,255,255,.34) 0);
     -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));
     mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));
-    animation:halka 2.1s backwards}
+    animation:halka .95s backwards}
   @keyframes halka{
     0%{opacity:0;--yay:0deg;transform:scale(.4)}
     14%{opacity:1;--yay:0deg;transform:scale(1);animation-timing-function:cubic-bezier(.6,0,.3,1)}
     48%{opacity:1;--yay:360deg;transform:scale(1)}
     66%,100%{opacity:0;--yay:360deg;transform:scale(1.9)}
   }
-  .kart-rozet{animation:sil .6s 1.75s cubic-bezier(.16,1,.3,1) backwards}
+  .kart-rozet{animation:sil .45s .78s cubic-bezier(.16,1,.3,1) backwards}
   /* isim kelime kelime yükselir */
-  .ad small{animation:sil .55s 1.38s cubic-bezier(.16,1,.3,1) backwards}
-  .sz>span{animation:kelime .8s cubic-bezier(.16,1,.3,1) backwards}
-  .sz:nth-of-type(1)>span{animation-delay:1.44s}.sz:nth-of-type(2)>span{animation-delay:1.52s}.sz:nth-of-type(3)>span{animation-delay:1.6s}
+  .ad small{animation:sil .4s .6s cubic-bezier(.16,1,.3,1) backwards}
+  .sz>span{animation:kelime .55s cubic-bezier(.16,1,.3,1) backwards}
+  .sz:nth-of-type(1)>span{animation-delay:.64s}.sz:nth-of-type(2)>span{animation-delay:.68s}.sz:nth-of-type(3)>span{animation-delay:.72s}
   @keyframes kelime{from{transform:translateY(112%)}}
   /* satırlar sırayla, aşağıdan yerine gelir */
-  .unvan,.kart-yazi p,.kart-dgm,.kart-sosyal a,.kart-bilgi li,.kart-adres{animation:sil .6s cubic-bezier(.16,1,.3,1) backwards}
+  .unvan,.kart-yazi p,.kart-dgm,.kart-sosyal a,.kart-bilgi li,.kart-adres{animation:sil .45s cubic-bezier(.16,1,.3,1) backwards}
   @keyframes sil{from{opacity:0;transform:translateY(18px)}}
-  .unvan{animation-delay:1.7s}
-  .kart-yazi p:nth-child(1){animation-delay:1.78s}.kart-yazi p:nth-child(2){animation-delay:1.85s}.kart-yazi p:nth-child(3){animation-delay:1.92s}.kart-yazi p:nth-child(4){animation-delay:1.99s}
-  .kart-dgm{animation-delay:2.08s}
-  .kart-sosyal a:nth-child(1){animation-delay:2.15s}.kart-sosyal a:nth-child(2){animation-delay:2.2s}.kart-sosyal a:nth-child(3){animation-delay:2.25s}.kart-sosyal a:nth-child(4){animation-delay:2.3s}
-  .kart-bilgi li:nth-child(1){animation-delay:2.34s}.kart-bilgi li:nth-child(2){animation-delay:2.41s}.kart-bilgi li:nth-child(3){animation-delay:2.48s}
-  .kart-adres{animation-delay:2.56s}
+  .unvan{animation-delay:.76s}
+  .kart-yazi p:nth-child(1){animation-delay:.8s}.kart-yazi p:nth-child(2){animation-delay:.83s}.kart-yazi p:nth-child(3){animation-delay:.86s}.kart-yazi p:nth-child(4){animation-delay:.89s}
+  .kart-dgm{animation-delay:.7s}
+  .kart-sosyal a:nth-child(1){animation-delay:.92s}.kart-sosyal a:nth-child(2){animation-delay:.94s}.kart-sosyal a:nth-child(3){animation-delay:.96s}.kart-sosyal a:nth-child(4){animation-delay:.98s}
+  .kart-bilgi li:nth-child(1){animation-delay:1s}.kart-bilgi li:nth-child(2){animation-delay:1.03s}.kart-bilgi li:nth-child(3){animation-delay:1.06s}
+  .kart-adres{animation-delay:1.1s}
   /* yıldızlar tek tek */
-  .yildiz span{animation:yildiz .45s cubic-bezier(.3,1.6,.5,1) backwards}
-  .yildiz span:nth-child(1){animation-delay:2.7s}.yildiz span:nth-child(2){animation-delay:2.78s}.yildiz span:nth-child(3){animation-delay:2.86s}.yildiz span:nth-child(4){animation-delay:2.94s}.yildiz span:nth-child(5){animation-delay:3.02s}
+  .yildiz span{animation:yildiz .35s cubic-bezier(.3,1.6,.5,1) backwards}
+  .yildiz span:nth-child(1){animation-delay:1.12s}.yildiz span:nth-child(2){animation-delay:1.16s}.yildiz span:nth-child(3){animation-delay:1.2s}.yildiz span:nth-child(4){animation-delay:1.24s}.yildiz span:nth-child(5){animation-delay:1.28s}
   @keyframes yildiz{from{opacity:0;transform:scale(0)}}
   /* köşedeki kalp: çizgi çizilir, yaprak açar */
   .kart-isaret .ciz{stroke-dasharray:1;animation:ciz 1s 1.7s ease-out backwards}
@@ -282,7 +288,7 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
 @media (prefers-reduced-motion:no-preference) and (min-width:700px) and (max-width:899px) and (max-height:1020px){
   .kart-sar{--fw:326px;--cy:178px}
   /* kare kutu fotoğrafın üstünü kırpıyor: balon sırasında fotoğraf üstten hizalı durur (saç kesilmez), açılırken ortalanır */
-  .ana .kart-foto img{animation:kaydir 2.1s backwards}
+  .ana .kart-foto img{animation:kaydir .95s backwards}
   @keyframes kaydir{0%,50%{object-position:50% 0;animation-timing-function:cubic-bezier(.72,0,.18,1)}100%{object-position:50% 50%}}
 }
 @media (prefers-reduced-motion:no-preference) and (min-width:900px){
@@ -290,7 +296,7 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
   /* yatay kartta fotoğraf kutusu dar ve uzun, fotoğraf yakın kırpılıyor: balon sırasında fotoğraf tam genişliğiyle
      (380×475) üstte durur, balon açılırken kutuyu dolduracak kadar büyür. Büyüme balonun kenarından hızlı olmalı,
      yoksa fotoğrafın altında boş zemin görünür. */
-  .ana .kart-foto img{animation:otur 2.1s backwards}
+  .ana .kart-foto img{animation:otur .95s backwards}
   @keyframes otur{0%,50%{height:475px;animation-timing-function:cubic-bezier(.3,.6,.2,1)}70%,100%{height:100%}}
 }
 /* ---------- WhatsApp düğmesi: beyaz zemin, Google renkli çerçeve ---------- */
@@ -449,7 +455,7 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
 @media (max-width:899px){
   .ana .kart-govde{display:flex;flex-direction:column}
   .ana .kart-alt{display:contents}
-  .ana .kart-kim{order:1}.ana .kart-dgm{order:2;animation-delay:1.72s}.ana .kart-yazi{order:3}
+  .ana .kart-kim{order:1}.ana .kart-dgm{order:2;animation-delay:.7s}.ana .kart-yazi{order:3}
   .ana .kart-sosyal{order:4}.ana .kart-bilgi{order:5}.ana .kart-adres{order:6}
 }
 /* ---------- hakkında kutusu: dikey stüdyo portresi (online diyetisyen sayfası) ---------- */
@@ -516,10 +522,9 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
   .g-ozet{flex-wrap:wrap;gap:12px 14px;padding:16px 18px}
   .g-ozet-git{margin-left:0;flex-basis:100%;justify-content:space-between;padding-top:12px;border-top:1px solid var(--cizgi)}}
 
-/* ---------- sabit WhatsApp düğmesi ve sohbet penceresi (hareket.js; betiksiz doğrudan WhatsApp bağlantısıdır) ---------- */
+/* ---------- sabit WhatsApp düğmesi ve sohbet penceresi (hareket.js; betiksiz doğrudan WhatsApp bağlantısıdır).
+   Kullanıcı kararı (2026-12-25): tüm sayfalarda ve HER ZAMAN görünür; sayfa düğmesinin üstüne binse de gizlenmez. ---------- */
 .wa-sabit{position:fixed;left:22px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:40}
-.wa-sabit.hazir{transition:opacity .35s,transform .45s cubic-bezier(.16,1,.3,1),visibility .35s}
-.wa-sabit.hazir.bekle{opacity:0;visibility:hidden;transform:translateY(18px)}
 .wa-sabit-ic{position:relative;transform-origin:left bottom}
 .wa-sabit-dgm{position:relative;display:inline-flex;align-items:center;gap:13px;padding:13px 24px 13px 19px;border-radius:999px;background:linear-gradient(135deg,#25a652 0%,#178a40 52%,#0f7435 100%);color:#fff;text-decoration:none;font-family:var(--govde);box-shadow:0 12px 30px -8px rgba(15,116,53,.55),0 0 0 9px rgba(37,166,82,.1);cursor:pointer}
 .wa-sabit-dgm svg{flex:none;width:27px;height:27px;fill:currentColor}
@@ -572,13 +577,12 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
 /* ---------- hareket: yalnız "hareketi azalt" kapalıyken ---------- */
 @media (prefers-reduced-motion:no-preference){
   /* giriş bölümü: yazılar ve düğmeler sırayla yerine gelir, fotoğraf hafifçe yaklaşır (fotoğraf ve başlık hiç gizlenmez) */
-  .hero .lead p,.hero .hero-cta .dgm,.hero .kart-bilgi>div{animation:sil .6s cubic-bezier(.16,1,.3,1) backwards}
-  .hero .lead p:nth-child(1){animation-delay:.08s}.hero .lead p:nth-child(2){animation-delay:.16s}.hero .lead p:nth-child(3){animation-delay:.24s}
-  .hero .hero-cta .dgm:nth-child(1){animation-delay:.3s}.hero .hero-cta .dgm:nth-child(2){animation-delay:.38s}
-  .hero .kart-foto img{animation:yaklas 1.5s cubic-bezier(.16,1,.3,1) backwards}
+  .hero .lead p,.hero .kart-bilgi>div{animation:sil .45s cubic-bezier(.16,1,.3,1) backwards}
+  .hero .lead p:nth-child(2){animation-delay:.05s}.hero .lead p:nth-child(3){animation-delay:.1s}
+  .hero .kart-foto img{animation:yaklas 1.2s cubic-bezier(.16,1,.3,1) backwards}
   @keyframes yaklas{from{transform:scale(1.07)}}
-  .hero .kart-kim .ad small{animation-delay:.3s}.hero .kart-kim .unvan{animation-delay:.4s}
-  .hero .kart-bilgi>div:nth-child(1){animation-delay:.5s}.hero .kart-bilgi>div:nth-child(2){animation-delay:.58s}.hero .kart-bilgi>div:nth-child(3){animation-delay:.66s}
+  .hero .kart-kim .ad small{animation-delay:.08s}.hero .kart-kim .unvan{animation-delay:.14s}
+  .hero .kart-bilgi>div:nth-child(1){animation-delay:.18s}.hero .kart-bilgi>div:nth-child(2){animation-delay:.23s}.hero .kart-bilgi>div:nth-child(3){animation-delay:.28s}
   /* kaydırınca beliren öğeler (sınıfları hareket.js verir ve iş bitince kaldırır) */
   .hrk .hrk-gir{opacity:0;transform:translateY(22px)}
   .hrk .hrk-gir.hrk-gor{opacity:1;transform:none;transition:opacity .6s cubic-bezier(.16,1,.3,1) var(--gk,0s),transform .7s cubic-bezier(.16,1,.3,1) var(--gk,0s)}
@@ -595,7 +599,7 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
   .konu-sonraki a:hover::after{transform:translateX(4px) rotate(-45deg)}
   @media (hover:hover){.konu>summary:hover .konu-kucuk{transform:scale(1.07) rotate(-3deg)}}
   /* sabit WhatsApp düğmesi: betik gelene kadar bekler, sonra iki kez hafifçe atar ve halka yayar */
-  .wa-sabit:not(.hazir){animation:wa-gel .5s 1.2s cubic-bezier(.16,1,.3,1) backwards}
+  .wa-sabit{animation:wa-gel .4s .1s cubic-bezier(.16,1,.3,1) backwards}
   @keyframes wa-gel{from{opacity:0;transform:translateY(18px)}}
   .wa-sabit-ic{animation:wa-at 3.2s ease-in-out infinite}
   .wa-sabit:hover .wa-sabit-ic,.wa-sabit:focus-within .wa-sabit-ic{animation:none}
@@ -613,18 +617,16 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
   .wa-sohbet-yaziyor i:nth-child(2){animation-delay:.15s}.wa-sohbet-yaziyor i:nth-child(3){animation-delay:.3s}
   @keyframes wa-nokta{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
 }
-@media (prefers-reduced-motion:reduce){.wa-sabit.hazir,.wa-sohbet{transition:opacity .15s,visibility .15s}.wa-sabit.hazir.bekle,.wa-sohbet{transform:none}}
+@media (prefers-reduced-motion:reduce){.wa-sohbet{transition:opacity .15s,visibility .15s;transform:none}}
 
 /* ---------- 2026-12-25: logo — küçük kalplerden oluşan gökkuşağı kalp (kaynak: /root/dyttugba_src/logo/logo_uret.py) ---------- */
 .marka img.logo{border-radius:0}
 .kart-isaret svg{display:block;width:100%;height:100%;overflow:visible}
 @media (prefers-reduced-motion:no-preference){
   /* anasayfa kartındaki işaret: küçük kalpler kırmızıdan mora doğru tek tek belirir */
-  .kart-isaret .lk{transform-box:fill-box;transform-origin:50% 50%;animation:yildiz .5s cubic-bezier(.3,1.6,.5,1) backwards;animation-delay:calc(1.7s + var(--i)*40ms)}
+  .kart-isaret .lk{transform-box:fill-box;transform-origin:50% 50%;animation:yildiz .4s cubic-bezier(.3,1.6,.5,1) backwards;animation-delay:calc(.75s + var(--i)*22ms)}
 }
 
 /* ---------- 2026-12-25: sabit WhatsApp düğmesi anasayfada da var ---------- */
-/* betiksiz açılışta da kartın açılış canlandırması bitince gelsin */
-.ana ~ .wa-sabit:not(.hazir){animation-delay:2.7s}
 /* telefonda sayfa sonundaki imzanın üstüne binmesin */
 @media (max-width:680px){.ana:has(~ .wa-sabit) .w4{padding-bottom:104px}}

@@ -37,7 +37,7 @@ var konuSayfasi=!!d.querySelector('details.konu');
 })();
 
 /* ---------- 3) sabit WhatsApp düğmesi ----------
-   Düğme betiksiz de doğrudan WhatsApp'a gider. Betik varsa tıklayınca küçük bir sohbet penceresi açılır;
+   Düğme her sayfada ve her zaman görünür (kullanıcı kararı); betiksiz de doğrudan WhatsApp'a gider. Betik varsa tıklayınca küçük bir sohbet penceresi açılır;
    ziyaretçi sayfada birkaç saniye kaldığında bir kez bildirim sesi çalar ve düğmede "1" rozeti görünür. */
 (function(){
   var adv=d.querySelector('.wa-sabit'),chat=d.getElementById('wa-sohbet');if(!adv||!chat)return;
@@ -47,26 +47,26 @@ var konuSayfasi=!!d.querySelector('details.konu');
   var K='dt-sohbet-v1',v={};try{v=JSON.parse(w.sessionStorage.getItem(K)||'{}')||{}}catch(e){}
   function yaz(){try{w.sessionStorage.setItem(K,JSON.stringify(v))}catch(e){}}
   if(!v.t0){v.t0=Date.now();yaz()}
-  var AD='Diyetisyene yazın',ses=null,bekleyen=false,caliyor=false,goster=false,ertelendi=false;
-  try{ses=new Audio('/assets/bildirim.mp3');ses.preload='auto';ses.volume=.85}catch(e){}
+  var AD='Diyetisyene yazın',ses=null,bekleyen=false,caliyor=false,goster=false;
+  /* ses dosyası sayfa açılışında değil, bildirim anında istenir */
+  function sesAl(){if(ses)return;try{ses=new Audio('/assets/bildirim.mp3');ses.preload='auto';ses.volume=.85}catch(e){}}
   function acik(){return chat.classList.contains('acik')}
-  function gizli(){return adv.classList.contains('bekle')}
   function rozetAc(){if(goster||v.okundu||acik())return;goster=true;rozet.hidden=false;hap.setAttribute('aria-label',AD+': 1 yeni mesaj')}
-  function cal(){if(v.caldi||!ses){rozetAc();return}if(caliyor)return;caliyor=true;
+  function cal(){if(v.caldi){rozetAc();return}sesAl();if(!ses){rozetAc();return}if(caliyor)return;caliyor=true;
     try{var s=ses.play();
       if(s&&s.then)s.then(function(){caliyor=false;v.caldi=1;bekleyen=false;yaz();rozetAc()},function(){caliyor=false;bekleyen=true});
       else{caliyor=false;v.caldi=1;yaz();rozetAc()}}catch(e){caliyor=false;bekleyen=true}}
   /* tarayıcı sesi yalnız ziyaretçi sayfaya dokunduktan sonra çaldırır */
-  function dokunus(){if(bekleyen&&!v.okundu&&!acik()&&!gizli())cal()}
+  function dokunus(){if(bekleyen&&!v.okundu&&!acik())cal()}
   ['pointerdown','pointerup','touchend','click','keydown'].forEach(function(t){d.addEventListener(t,dokunus,true)});
-  function bildir(){if(v.okundu||acik())return;if(gizli()){ertelendi=true;return}cal();w.setTimeout(rozetAc,10000)}
+  function bildir(){if(v.okundu||acik())return;cal();w.setTimeout(rozetAc,10000)}
   function simdi(){var t=new Date();return('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2)}
   var geldi=false;
   function ac(){chat.hidden=false;w.requestAnimationFrame(function(){w.requestAnimationFrame(function(){chat.classList.add('acik')})});
     rozet.hidden=true;v.okundu=1;yaz();hap.setAttribute('aria-expanded','true');hap.setAttribute('aria-label',AD);
     if(!geldi){yaziyor.hidden=false;w.setTimeout(function(){yaziyor.hidden=true;saat.textContent=simdi();mesaj.hidden=false;geldi=true},1300)}
     w.setTimeout(function(){try{git.focus({preventScroll:true})}catch(e){}},350)}
-  function kapat(){chat.classList.remove('acik');hap.setAttribute('aria-expanded','false');uygula();
+  function kapat(){chat.classList.remove('acik');hap.setAttribute('aria-expanded','false');
     w.setTimeout(function(){if(!acik())chat.hidden=true},280)}
   function degistir(e){e.preventDefault();if(acik()){kapat();try{hap.focus({preventScroll:true})}catch(x){}}else ac()}
   hap.removeAttribute('href');hap.removeAttribute('target');hap.removeAttribute('rel');
@@ -76,26 +76,8 @@ var konuSayfasi=!!d.querySelector('details.konu');
   hap.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')degistir(e)});
   chat.querySelector('.wa-sohbet-kapat').addEventListener('click',function(){kapat();try{hap.focus({preventScroll:true})}catch(x){}});
   d.addEventListener('keydown',function(e){if(e.key==='Escape'&&acik())kapat()});
-  /* düğme sayfa açıldıktan sonra yerine gelir; sayfanın kendi WhatsApp düğmelerinin üstüne bineceği anda bekler,
-     onlar kaydırılıp altından çıkınca görünür */
-  var dugmeler=d.querySelectorAll('.hero-cta .dgm,.kart-dgm .dgm'),gorunen=[],sira=0;
-  /* data-bekle: sayfanın açılış canlandırması bitene kadar (ms) düğme görünmez; hareket azaltmada beklenmez */
-  var ilk=az?0:(parseInt(adv.getAttribute('data-bekle'),10)||0),basla=Date.now();
-  function biniyor(){if(!gorunen.length)return false;
-    var cs=w.getComputedStyle(adv),sag=(parseFloat(cs.left)||0)+adv.offsetWidth+12,
-        ust=w.innerHeight-(parseFloat(cs.bottom)||0)-adv.offsetHeight-22;
-    return gorunen.some(function(x){var r=x.getBoundingClientRect();return r.left<sag&&r.bottom>ust&&r.top<w.innerHeight})}
-  function uygula(){sira=0;var sakla=!acik()&&(Date.now()-basla<ilk||biniyor());adv.classList.toggle('bekle',sakla);
-    if(!sakla&&ertelendi){ertelendi=false;w.setTimeout(bildir,1500)}}
-  function iste(){if(gorunen.length&&!sira)sira=w.requestAnimationFrame(uygula)}
-  adv.classList.add('hazir','bekle');
-  if(ilk)w.setTimeout(uygula,ilk+30);
-  if(dugmeler.length&&'IntersectionObserver' in w){
-    var bak=new IntersectionObserver(function(kayit){kayit.forEach(function(k){var i=gorunen.indexOf(k.target);
-      if(k.isIntersecting){if(i<0)gorunen.push(k.target)}else if(i>=0)gorunen.splice(i,1)});uygula()});
-    [].forEach.call(dugmeler,function(x){bak.observe(x)});
-    w.addEventListener('scroll',iste,{passive:true});w.addEventListener('resize',iste);
-  }else w.requestAnimationFrame(function(){w.requestAnimationFrame(uygula)});
-  if(!v.okundu)w.setTimeout(bildir,Math.max(0,7000-(Date.now()-v.t0)));
+  /* sayfa önceden hazırlanıyorsa (ön işleme) sayaç, ziyaretçi sayfayı gerçekten açınca başlar */
+  function basla(){if(!v.okundu)w.setTimeout(bildir,Math.max(0,7000-(Date.now()-v.t0)))}
+  if(d.prerendering)d.addEventListener('prerenderingchange',basla,{once:true});else basla();
 })();
 })();
