@@ -614,3 +614,11 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
   @keyframes wa-nokta{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
 }
 @media (prefers-reduced-motion:reduce){.wa-sabit.hazir,.wa-sohbet{transition:opacity .15s,visibility .15s}.wa-sabit.hazir.bekle,.wa-sohbet{transform:none}}
+
+/* ---------- 2026-12-25: logo — küçük kalplerden oluşan gökkuşağı kalp (kaynak: /root/dyttugba_src/logo/logo_uret.py) ---------- */
+.marka img.logo{border-radius:0}
+.kart-isaret svg{display:block;width:100%;height:100%;overflow:visible}
+@media (prefers-reduced-motion:no-preference){
+  /* anasayfa kartındaki işaret: küçük kalpler kırmızıdan mora doğru tek tek belirir */
+  .kart-isaret .lk{transform-box:fill-box;transform-origin:50% 50%;animation:yildiz .5s cubic-bezier(.3,1.6,.5,1) backwards;animation-delay:calc(1.7s + var(--i)*40ms)}
+}
