@@ -238,7 +238,9 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
     --dx:0px;--dy:max(0px,calc(46svh - 36px - var(--cy)));
     animation:balon .95s backwards}
   @keyframes balon{
-    0%{clip-path:circle(0px at var(--cx) var(--cy));transform:translate(var(--dx),var(--dy));animation-timing-function:cubic-bezier(.3,1.15,.5,1)}
+    /* Daire SIFIRDAN başlamasın: ilk karede fotoğraf 0 piksel görünürse tarayıcı onu "en büyük görsel" (LCP) olarak
+       saymaz, sayımı animasyonun sonuna (+1 sn) bırakır. %55'ten başlayınca ilk karede sayılır. */
+    0%{clip-path:circle(calc(var(--r)*.55) at var(--cx) var(--cy));transform:translate(var(--dx),var(--dy));animation-timing-function:cubic-bezier(.3,1.15,.5,1)}
     21%{clip-path:circle(var(--r) at var(--cx) var(--cy));transform:translate(var(--dx),var(--dy));animation-timing-function:linear}
     50%{clip-path:circle(var(--r) at var(--cx) var(--cy));transform:translate(var(--dx),var(--dy));animation-timing-function:cubic-bezier(.72,0,.18,1)}
     100%{clip-path:circle(140% at var(--cx) var(--cy));transform:translate(0,0)}
@@ -598,9 +600,8 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
   .konu-sonraki a::after{transition:transform .2s}
   .konu-sonraki a:hover::after{transform:translateX(4px) rotate(-45deg)}
   @media (hover:hover){.konu>summary:hover .konu-kucuk{transform:scale(1.07) rotate(-3deg)}}
-  /* sabit WhatsApp düğmesi: betik gelene kadar bekler, sonra iki kez hafifçe atar ve halka yayar */
-  .wa-sabit{animation:wa-gel .4s .1s cubic-bezier(.16,1,.3,1) backwards}
-  @keyframes wa-gel{from{opacity:0;transform:translateY(18px)}}
+  /* sabit WhatsApp düğmesi İLK KAREDEN görünür: giriş animasyonu, gecikme, gizleme YOK (istek: "her zaman görünsün").
+     Yalnız dikkat çekme hareketi var: hafifçe atar ve halka yayar. */
   .wa-sabit-ic{animation:wa-at 3.2s ease-in-out infinite}
   .wa-sabit:hover .wa-sabit-ic,.wa-sabit:focus-within .wa-sabit-ic{animation:none}
   @keyframes wa-at{0%,40%,100%{transform:scale(1)}7%{transform:scale(1.045)}15%{transform:scale(1)}22%{transform:scale(1.028)}30%{transform:scale(1)}}
