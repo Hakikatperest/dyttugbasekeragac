@@ -419,3 +419,36 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
 .hero .kart-bilgi>div+div{border-left:1px solid var(--cizgi)}
 .hero .kart-bilgi b{display:block;font:600 clamp(16px,5vw,20px)/1.1 var(--baslik);letter-spacing:-.01em;color:var(--ada-koyu);white-space:nowrap}
 .hero .kart-bilgi span{display:block;margin-top:6px;font:500 13px/1.3 var(--govde);color:var(--soluk)}
+/* ---------- 2026-12-25: tüm site oran ve düğme düzeltmeleri ---------- */
+/* üst gezinme: blog ve online diyetisyen sayfasında ortak */
+.ust-nav{display:none;gap:26px;margin-left:auto;margin-right:10px}
+.ust-nav a{font:600 15px/1 var(--govde);color:var(--murekkep);text-decoration:none;padding:10px 0;border-bottom:2px solid transparent}
+.ust-nav a:hover,.ust-nav a[aria-current]{border-bottom-color:var(--ada)}
+.mob-nav{display:flex;gap:8px;padding:10px 20px;background:var(--kagit);border-bottom:1px solid var(--cizgi);overflow-x:auto;scrollbar-width:none}
+.mob-nav::-webkit-scrollbar{display:none}
+.mob-nav a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;font:600 14px/1 var(--govde);color:var(--ada-koyu);text-decoration:none;border-radius:999px;background:var(--ada-acik)}
+@media (min-width:861px){.ust-nav{display:flex}.mob-nav{display:none}}
+/* alt bilgi: bilgilendirme ve son güncelleme satırı */
+.alt-not{max-width:68ch;margin:0 auto 12px;font-size:14px;line-height:1.6}
+/* iki sütunlu tablo telefonda yana kaymadan sığar */
+.tbl-sar.dar table{min-width:0}
+@media (max-width:700px){
+  /* geniş tablolarda satır başlığı yana kaydırırken yerinde kalır */
+  .tbl-sar table{border-collapse:separate;border-spacing:0}
+  .tbl-sar :is(th,td){padding:12px}
+  .tbl-sar :is(thead th:first-child,tbody th[scope=row]){position:sticky;left:0;z-index:1;box-shadow:1px 0 0 var(--cizgi)}
+  .tbl-sar tbody th[scope=row]{background:var(--kagit);max-width:100px}
+  .konu-ic .tbl-sar tbody th[scope=row]{background:var(--krem)}
+  .tbl-sar.dar thead th:first-child{position:static;box-shadow:none}
+}
+/* yüzen "Konular" düğmesi sayfa sonunda alt bilgi rozetinin üstüne binmesin */
+@media (max-width:860px){footer.alt:has(+ .konu-dgm) .w4{padding-bottom:84px}}
+/* telefonda alt alta düşen iki düğme aynı genişlikte dursun */
+@media (max-width:520px){.hero-cta{display:grid;grid-template-columns:1fr}.hero-cta .dgm{width:100%}}
+/* anasayfa kartı, tek sütun düzeni: düğmeler adın hemen altında, ilk ekranda */
+@media (max-width:899px){
+  .ana .kart-govde{display:flex;flex-direction:column}
+  .ana .kart-alt{display:contents}
+  .ana .kart-kim{order:1}.ana .kart-dgm{order:2;animation-delay:1.72s}.ana .kart-yazi{order:3}
+  .ana .kart-sosyal{order:4}.ana .kart-bilgi{order:5}.ana .kart-adres{order:6}
+}

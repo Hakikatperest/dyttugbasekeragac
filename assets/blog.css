@@ -1,13 +1,6 @@
 /* dyttugbasekeragac.com — blog (tarifler ve yazılar). site.css'in üzerine yüklenir. */
 
-/* ---------- üst gezinme ---------- */
-.ust-nav{display:none;gap:26px;margin-left:auto;margin-right:10px}
-.ust-nav a{font:600 15px/1 var(--govde);color:var(--murekkep);text-decoration:none;padding:10px 0;border-bottom:2px solid transparent}
-.ust-nav a:hover,.ust-nav a[aria-current]{border-bottom-color:var(--ada)}
-.mob-nav{display:flex;gap:8px;padding:10px 20px;background:var(--kagit);border-bottom:1px solid var(--cizgi);overflow-x:auto;scrollbar-width:none}
-.mob-nav::-webkit-scrollbar{display:none}
-.mob-nav a{flex:none;font:600 14px/1 var(--govde);color:var(--ada-koyu);text-decoration:none;padding:10px 14px;border-radius:999px;background:var(--ada-acik)}
-@media (min-width:861px){.ust-nav{display:flex}.mob-nav{display:none}}
+/* üst gezinme kuralları site.css içinde */
 
 .blog .ekmek ol{flex-wrap:wrap;row-gap:2px}
 .blog .ekmek a{color:inherit}
@@ -113,7 +106,7 @@
 .blog-ust p{font-size:19px;margin:16px 0 0}
 .filtre{display:flex;gap:8px;overflow-x:auto;margin:24px -20px 0;padding:2px 20px 6px;scrollbar-width:none}
 .filtre::-webkit-scrollbar{display:none}
-.filtre button{flex:none;font:600 14.5px/1 var(--govde);padding:11px 16px;border-radius:999px;border:1.5px solid var(--cizgi);background:var(--kagit);color:var(--murekkep);cursor:pointer}
+.filtre button{flex:none;font:600 14.5px/1 var(--govde);min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid var(--cizgi);background:var(--kagit);color:var(--murekkep);cursor:pointer}
 .filtre button:hover{border-color:var(--ada)}
 .filtre button[aria-pressed="true"]{background:var(--ada-koyu);border-color:var(--ada-koyu);color:#fff}
 .blog-say{font-size:14px;color:var(--soluk);margin:14px 0 0}
