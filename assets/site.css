@@ -277,9 +277,15 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
 .konu-gorsel{float:right;width:200px;margin:22px 0 12px 28px}
 .konu-gorsel.orta{float:none;width:220px;margin:22px auto 0}
 .konu-gorsel img,.konu-gorsel video{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:22px;background:var(--ada-acik)}
-/* süreç videosu: 4:5, düğmeli; telefonda sütunun tamamı, masaüstünde 420 px */
-.konu-gorsel.orta.video{width:min(420px,100%)}
-.konu-gorsel.orta.video video{aspect-ratio:4/5;box-shadow:0 12px 30px rgba(74,26,120,.14)}
+/* süreç videosu: konuların dışında, hep görünür bölüm (4:5, düğmeli); telefonda alt alta, masaüstünde yazı solda video sağda */
+.surec-video>.wrap{display:grid;gap:26px}
+.sv-yazi h2{margin-bottom:12px}
+.sv-yazi p{margin:0}
+.sv-yazi .sv-bag{margin-top:16px}
+.sv-bag a{font-weight:600;color:var(--ada-koyu);text-underline-offset:3px}
+.sv-video{margin:0 auto;width:min(420px,100%)}
+.sv-video video{display:block;width:100%;height:auto;aspect-ratio:4/5;border-radius:22px;background:#F0E7FA;box-shadow:0 12px 30px rgba(74,26,120,.14)}
+@media(min-width:760px){.surec-video>.wrap{grid-template-columns:1fr 380px;align-items:center;gap:48px}.sv-video{width:100%}}
 .konu-ic :is(.kutular,.tbl-sar,.sema,.adim,.hesap,.yorumlar,.yazar,.kutu.tek,.konu-sonraki){clear:both}
 .konu-ic .bekliyor{overflow:hidden}
 .konu-ic :is(.kutu:not(.vurgu),.adim li,.sema-k,.hesap,.yazar,.yorum,.tbl-sar),.konu-ic.sss details{background:var(--krem)}
