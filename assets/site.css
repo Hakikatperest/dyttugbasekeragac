@@ -479,3 +479,138 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
   .ust .dgm{flex:none;padding:0 12px;font-size:14.5px}
 }
 @media (max-width:359px){.marka img{display:none}}
+
+/* ================= 2026-12-25: anlatım düzeni, Google yorumları, sabit WhatsApp düğmesi, hareket ================= */
+/* ---------- konu grupları: başlıkları ziyaretçinin soracağı sırayla beş kümeye ayırır ---------- */
+.konu-grup{display:flex;align-items:center;gap:14px;margin:34px 0 14px;font:600 21px/1.2 var(--baslik);letter-spacing:-.01em;color:var(--ada-koyu)}
+.konu-grup::after{content:"";flex:1;height:1px;background:var(--cizgi)}
+.konular-ust+.konu-grup{margin-top:4px}
+@media (max-width:600px){.konu-grup{font-size:19px;margin:28px 0 12px}}
+
+/* ---------- Google yorumları ---------- */
+.g-yildiz{margin:0;color:#FBBC04;font-size:18px;line-height:1;letter-spacing:2px;white-space:nowrap}
+.g-yildiz span{display:inline-block}
+.g-ozet{display:flex;align-items:center;gap:16px;margin:0 0 18px;padding:16px 22px;background:var(--kagit);border:1px solid var(--cizgi);border-radius:20px;color:var(--murekkep);text-decoration:none;transition:border-color .18s,box-shadow .25s}
+.g-ozet:hover{border-color:var(--mercan);box-shadow:0 18px 30px -22px rgba(33,18,47,.55)}
+.g-ozet-logo{flex:none}
+.g-ozet-puan{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:10px}
+.g-ozet-puan b{font:600 32px/1 var(--baslik);letter-spacing:-.02em}
+.g-ozet-puan .g-yildiz{font-size:22px}
+.g-ozet-puan small{grid-column:1/-1;margin-top:6px;font-size:14.5px;line-height:1.2;color:var(--soluk)}
+.g-ozet-git{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font:600 15.5px/1.25 var(--govde);color:var(--ada-koyu)}
+.g-ozet-git svg{flex:none;transition:transform .2s}
+.g-ozet:hover .g-ozet-git svg{transform:translateX(4px)}
+#danisan-yorumlari .yorumlar{columns:3;column-gap:16px}
+.yorum{transition:transform .2s,box-shadow .25s,border-color .18s}
+.yorum .yorum-ust{display:flex;align-items:center;gap:12px;margin:0;font:inherit;color:inherit}
+.yorum-av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--av,#5F6368);color:#fff;font:600 18px/1 var(--govde)}
+.yorum-kim{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.yorum-kim b{font:600 15.5px/1.25 var(--govde);color:var(--murekkep);overflow-wrap:anywhere}
+.yorum-kim small{font:400 13px/1.2 var(--govde);color:var(--soluk)}
+.yorum-g{flex:none;align-self:flex-start}
+.yorum .g-yildiz{margin:14px 0 8px}
+.yorum blockquote p{font-size:16px;line-height:1.62}
+@media (hover:hover){.yorum:hover{transform:translateY(-3px);border-color:var(--mercan);box-shadow:0 20px 32px -24px rgba(33,18,47,.55)}}
+@media (max-width:1040px){#danisan-yorumlari .yorumlar{columns:2}}
+@media (max-width:680px){#danisan-yorumlari .yorumlar{columns:1}
+  .g-ozet{flex-wrap:wrap;gap:12px 14px;padding:16px 18px}
+  .g-ozet-git{margin-left:0;flex-basis:100%;justify-content:space-between;padding-top:12px;border-top:1px solid var(--cizgi)}}
+
+/* ---------- sabit WhatsApp düğmesi ve sohbet penceresi (hareket.js; betiksiz doğrudan WhatsApp bağlantısıdır) ---------- */
+.wa-sabit{position:fixed;left:22px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:40}
+.wa-sabit.hazir{transition:opacity .35s,transform .45s cubic-bezier(.16,1,.3,1),visibility .35s}
+.wa-sabit.hazir.bekle{opacity:0;visibility:hidden;transform:translateY(18px)}
+.wa-sabit-ic{position:relative;transform-origin:left bottom}
+.wa-sabit-dgm{position:relative;display:inline-flex;align-items:center;gap:13px;padding:13px 24px 13px 19px;border-radius:999px;background:linear-gradient(135deg,#25a652 0%,#178a40 52%,#0f7435 100%);color:#fff;text-decoration:none;font-family:var(--govde);box-shadow:0 12px 30px -8px rgba(15,116,53,.55),0 0 0 9px rgba(37,166,82,.1);cursor:pointer}
+.wa-sabit-dgm svg{flex:none;width:27px;height:27px;fill:currentColor}
+.wa-sabit-dgm::before,.wa-sabit-dgm::after{content:"";position:absolute;inset:0;border-radius:999px;pointer-events:none;opacity:0}
+.wa-sabit-yazi{display:flex;flex-direction:column;line-height:1.2;text-align:left}
+.wa-sabit-yazi b{font-size:16px;font-weight:700}
+.wa-sabit-yazi span{margin-top:2px;font-size:14.5px;font-weight:600;color:rgba(255,255,255,.94)}
+.wa-sabit-rozet{position:absolute;top:-15px;left:22px;z-index:1;display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:999px;background:#fff;color:#0f6b33;font:700 12.5px/1.2 var(--govde);white-space:nowrap;pointer-events:none;box-shadow:0 8px 20px -8px rgba(33,18,47,.35),0 0 0 1px rgba(33,18,47,.05)}
+.wa-sabit-rozet i{position:relative;flex:none;width:8px;height:8px;border-radius:50%;background:#22c55e}
+.wa-sabit-yeni{position:absolute;top:-10px;right:-9px;z-index:2;display:grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:999px;background:#e11d2e;color:#fff;font:700 14px/1 var(--govde);border:2.5px solid #fff;box-shadow:0 6px 14px -4px rgba(225,29,46,.6)}
+.wa-sabit-yeni[hidden]{display:none}
+.wa-sohbet{position:fixed;left:22px;bottom:calc(112px + env(safe-area-inset-bottom,0px));z-index:41;width:340px;max-width:calc(100vw - 24px);border-radius:18px;overflow:hidden;background:#fff;font-family:var(--govde);box-shadow:0 28px 64px -16px rgba(33,18,47,.4),0 0 0 1px rgba(33,18,47,.06);transform-origin:left bottom;transform:translateY(14px) scale(.96);opacity:0;transition:transform .26s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.wa-sohbet[hidden]{display:none}
+.wa-sohbet.acik{transform:none;opacity:1}
+.wa-sohbet-ust{display:flex;align-items:center;gap:11px;padding:13px 14px;background:linear-gradient(135deg,#178a40 0%,#0f7435 100%);color:#fff}
+.wa-sohbet-ust img{flex:none;width:48px;height:48px;border-radius:50%;object-fit:cover;background:#fff}
+.wa-sohbet-kim{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.wa-sohbet-kim b{font-size:15.5px;font-weight:700}
+.wa-sohbet-kim span{font-size:12.5px;font-weight:500;opacity:.94}
+.wa-sohbet-kapat{flex:none;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;cursor:pointer}
+.wa-sohbet-kapat:hover{background:rgba(255,255,255,.3)}
+.wa-sohbet-govde{min-height:112px;padding:16px 14px 18px;background:#ece5dd}
+.wa-sohbet-mesaj,.wa-sohbet-yaziyor{display:inline-block;max-width:88%;background:#fff;border-radius:0 12px 12px 12px;box-shadow:0 1px 1px rgba(33,18,47,.12)}
+.wa-sohbet-mesaj{padding:9px 11px 7px;font-size:14.5px;line-height:1.45;color:#1b1226}
+.wa-sohbet-mesaj time{display:block;margin-top:3px;text-align:right;font-size:11px;color:#667085}
+.wa-sohbet-mesaj[hidden],.wa-sohbet-yaziyor[hidden]{display:none}
+.wa-sohbet-yaziyor{padding:12px 13px}
+.wa-sohbet-yaziyor i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#94a3b8}
+.wa-sohbet-alt{padding:12px 14px 14px;background:#fff}
+.wa-sohbet-git{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 16px;border-radius:999px;background:#0d7a40;color:#fff;text-decoration:none;font-size:15.5px;font-weight:700;box-shadow:0 8px 20px -8px rgba(13,122,64,.6)}
+.wa-sohbet-git svg{width:22px;height:22px;fill:currentColor}
+.wa-sohbet-git:hover{background:#0b6c38}
+/* sabit düğme sayfa sonundaki imzanın üstüne binmesin */
+@media (max-width:1100px){body:has(.wa-sabit) footer.alt .w4{padding-bottom:108px}}
+@media (max-width:768px){
+  .wa-sabit{left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+  .wa-sabit-dgm{gap:10px;padding:11px 18px 11px 15px}
+  .wa-sabit-dgm svg{width:25px;height:25px}
+  .wa-sabit-yazi b{font-size:15px}.wa-sabit-yazi span{font-size:13.5px}
+  .wa-sabit-rozet{left:18px;top:-13px;font-size:11.5px}
+  .wa-sohbet{left:12px;right:12px;bottom:calc(98px + env(safe-area-inset-bottom,0px));width:auto;max-width:380px}
+}
+/* çok dar ekranda "Konular" düğmesi yalnız simge olur; iki sabit düğme yan yana sığar */
+@media (max-width:359px){body:has(.wa-sabit) .konu-dgm{font-size:0;gap:0;padding:0;width:50px;justify-content:center}}
+
+/* ---------- okuma ilerlemesi ---------- */
+.ilerleme{position:fixed;inset:0 0 auto 0;height:3px;z-index:25;pointer-events:none}
+.ilerleme i{display:block;height:100%;background:var(--ada);transform:scaleX(0);transform-origin:0 50%}
+
+/* ---------- hareket: yalnız "hareketi azalt" kapalıyken ---------- */
+@media (prefers-reduced-motion:no-preference){
+  /* giriş bölümü: yazılar ve düğmeler sırayla yerine gelir, fotoğraf hafifçe yaklaşır (fotoğraf ve başlık hiç gizlenmez) */
+  .hero .lead p,.hero .hero-cta .dgm,.hero .kart-bilgi>div{animation:sil .6s cubic-bezier(.16,1,.3,1) backwards}
+  .hero .lead p:nth-child(1){animation-delay:.08s}.hero .lead p:nth-child(2){animation-delay:.16s}.hero .lead p:nth-child(3){animation-delay:.24s}
+  .hero .hero-cta .dgm:nth-child(1){animation-delay:.3s}.hero .hero-cta .dgm:nth-child(2){animation-delay:.38s}
+  .hero .kart-foto img{animation:yaklas 1.5s cubic-bezier(.16,1,.3,1) backwards}
+  @keyframes yaklas{from{transform:scale(1.07)}}
+  .hero .kart-kim .ad small{animation-delay:.3s}.hero .kart-kim .unvan{animation-delay:.4s}
+  .hero .kart-bilgi>div:nth-child(1){animation-delay:.5s}.hero .kart-bilgi>div:nth-child(2){animation-delay:.58s}.hero .kart-bilgi>div:nth-child(3){animation-delay:.66s}
+  /* kaydırınca beliren öğeler (sınıfları hareket.js verir ve iş bitince kaldırır) */
+  .hrk .hrk-gir{opacity:0;transform:translateY(22px)}
+  .hrk .hrk-gir.hrk-gor{opacity:1;transform:none;transition:opacity .6s cubic-bezier(.16,1,.3,1) var(--gk,0s),transform .7s cubic-bezier(.16,1,.3,1) var(--gk,0s)}
+  /* konu kartı yerinden oynamaz, başlık satırı kayar: çapa ölçümleri şaşmaz */
+  .hrk details.hrk-gir{transform:none}
+  .hrk details.hrk-gir>summary{transform:translateY(18px)}
+  .hrk details.hrk-gir.hrk-gor{transition:opacity .6s cubic-bezier(.16,1,.3,1) var(--gk,0s)}
+  .hrk details.hrk-gir.hrk-gor>summary{transform:none;transition:transform .7s cubic-bezier(.16,1,.3,1) var(--gk,0s)}
+  .g-ozet.hrk-gor .g-yildiz span{animation:yildiz .45s cubic-bezier(.3,1.6,.5,1) backwards}
+  .g-ozet.hrk-gor .g-yildiz span:nth-child(1){animation-delay:.3s}.g-ozet.hrk-gor .g-yildiz span:nth-child(2){animation-delay:.38s}.g-ozet.hrk-gor .g-yildiz span:nth-child(3){animation-delay:.46s}.g-ozet.hrk-gor .g-yildiz span:nth-child(4){animation-delay:.54s}.g-ozet.hrk-gor .g-yildiz span:nth-child(5){animation-delay:.62s}
+  /* küçük tepkiler */
+  .konu-kucuk{transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+  .konu-sonraki a::after{transition:transform .2s}
+  .konu-sonraki a:hover::after{transform:translateX(4px) rotate(-45deg)}
+  @media (hover:hover){.konu>summary:hover .konu-kucuk{transform:scale(1.07) rotate(-3deg)}}
+  /* sabit WhatsApp düğmesi: betik gelene kadar bekler, sonra iki kez hafifçe atar ve halka yayar */
+  .wa-sabit:not(.hazir){animation:wa-gel .5s 1.2s cubic-bezier(.16,1,.3,1) backwards}
+  @keyframes wa-gel{from{opacity:0;transform:translateY(18px)}}
+  .wa-sabit-ic{animation:wa-at 3.2s ease-in-out infinite}
+  .wa-sabit:hover .wa-sabit-ic,.wa-sabit:focus-within .wa-sabit-ic{animation:none}
+  @keyframes wa-at{0%,40%,100%{transform:scale(1)}7%{transform:scale(1.045)}15%{transform:scale(1)}22%{transform:scale(1.028)}30%{transform:scale(1)}}
+  .wa-sabit-dgm::after{box-shadow:0 0 0 3px rgba(37,166,82,.6);animation:wa-halka 3.2s ease-out infinite}
+  .wa-sabit-dgm::before{box-shadow:0 0 0 2px rgba(37,166,82,.38);animation:wa-halka 3.2s ease-out .45s infinite}
+  @keyframes wa-halka{0%{transform:scale(1);opacity:.85}38%,100%{transform:scale(1.11);opacity:0}}
+  .wa-sabit-rozet i::after{content:"";position:absolute;inset:-4px;border-radius:50%;background:rgba(34,197,94,.32);animation:wa-ping 2.2s cubic-bezier(.22,.61,.36,1) infinite}
+  @keyframes wa-ping{0%{transform:scale(.55);opacity:.85}70%,100%{transform:scale(1.65);opacity:0}}
+  .wa-sabit-yeni{animation:wa-pop .45s cubic-bezier(.3,1.5,.5,1)}
+  @keyframes wa-pop{from{transform:scale(0)}}
+  .wa-sohbet-mesaj{animation:wa-mesaj .28s ease-out}
+  @keyframes wa-mesaj{from{transform:translateY(8px);opacity:0}}
+  .wa-sohbet-yaziyor i{animation:wa-nokta 1s ease-in-out infinite}
+  .wa-sohbet-yaziyor i:nth-child(2){animation-delay:.15s}.wa-sohbet-yaziyor i:nth-child(3){animation-delay:.3s}
+  @keyframes wa-nokta{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+}
+@media (prefers-reduced-motion:reduce){.wa-sabit.hazir,.wa-sohbet{transition:opacity .15s,visibility .15s}.wa-sabit.hazir.bekle,.wa-sohbet{transform:none}}
